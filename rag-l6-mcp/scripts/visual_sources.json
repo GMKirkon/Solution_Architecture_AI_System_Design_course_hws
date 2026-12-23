@@ -1,0 +1,115 @@
+{
+  "pdfs": {
+    "2020s-algo2.pdf": {
+      "url": "https://cdkrot.me/teaching/2020s-algo2/conspect.pdf",
+      "sha256": "242e359b0f94c97b5fbabf589f105ba21f577640b06c22d44058ae0776aba42e",
+      "author": "Сергей Копелиович"
+    },
+    "game-theory.pdf": {
+      "url": "https://cdn.jsdelivr.net/gh/cdkrot/TeachingMaterials@624022716d6c6c62de25f9fceb5cad71c48c5793/Games/GameTheoryIntro.pdf",
+      "download_url": "https://raw.githubusercontent.com/cdkrot/TeachingMaterials/624022716d6c6c62de25f9fceb5cad71c48c5793/Games/GameTheoryIntro.pdf",
+      "sha256": "ad64af8c36b97bcf6c4829f1933f3aa3d0e1059056588d753903ce1bce461ee6",
+      "author": "Alice Sayutina"
+    }
+  },
+  "images": [
+    {
+      "id": "binary-search-tree",
+      "title": "Двоичное дерево поиска",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Binary_search_tree.svg/960px-Binary_search_tree.svg.png",
+      "sha256": "62ac8bcf58219d03ee64cd8d4c49927d712544c66152df85b67f6bc3156f10b0",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Binary_search_tree.svg",
+        "license": "Public domain",
+        "author": "Derrick Coetzee, Booyabazooka, Chris-martin, Inductiveload"
+      }
+    },
+    {
+      "id": "linked-list",
+      "title": "Односвязный список",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Singly_linked_list.png",
+      "sha256": "78a8e9a1ced38454cfc1be55db76a84df2a7ff7150c285d3b873d61ac7542b67",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Singly_linked_list.png",
+        "license": "Public domain",
+        "author": "Derrick Coetzee"
+      }
+    },
+    {
+      "id": "directed-acyclic-graph",
+      "title": "Ориентированный ациклический граф",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Directed_acyclic_graph.png",
+      "sha256": "b99794efac41e81f0daa153f14fad0a02b381bf7ac73b5552165960ca522d3aa",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Directed_acyclic_graph.png",
+        "license": "Public domain",
+        "author": "Derrick Coetzee"
+      }
+    },
+    {
+      "id": "merge-sort",
+      "title": "Разбиение и слияние при сортировке",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Mergesort_algorithm_diagram.png",
+      "sha256": "8c81d0119642897243b1ffdb1a19680b0b7e36218802f56a1f743ca188d38bc8",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Mergesort_algorithm_diagram.png",
+        "license": "Public domain",
+        "author": "Eleschinski2000, PNG conversion by helix84"
+      }
+    },
+    {
+      "id": "breadth-first-tree",
+      "title": "Порядок обхода дерева в ширину",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Breadth-first-tree.png",
+      "sha256": "b28d701e79f7892f26f802487887a3a1f66f5c3b5b25cb6ee0dac284f73c1f69",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Breadth-first-tree.png",
+        "license": "CC BY-SA 3.0",
+        "author": "Alexander Drichel",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "weighted-shortest-path",
+      "title": "Кратчайший путь во взвешенном ориентированном графе",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/960px-Shortest_path_with_direct_weights.svg.png",
+      "sha256": "b78121232caa70a5ab73fa1b7d5d59289e7ddd2109c41acd6727c9e22feb0951",
+      "source_ref": {
+        "url": "https://commons.wikimedia.org/wiki/File:Shortest_path_with_direct_weights.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "Artyom Kalinin",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "red-black-tree",
+      "title": "Красно-чёрное дерево",
+      "pdf": "2020s-algo2.pdf",
+      "page": 76,
+      "crop": [
+        146,
+        158,
+        461,
+        311
+      ]
+    },
+    {
+      "id": "segment-tree",
+      "title": "Двумерное дерево отрезков",
+      "pdf": "2020s-algo2.pdf",
+      "page": 94,
+      "crop": [
+        130,
+        316,
+        477,
+        418
+      ]
+    },
+    {
+      "id": "payoff-matrix",
+      "title": "Матрица выигрышей в игре двух игроков",
+      "pdf": "game-theory.pdf",
+      "page": 10
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "format": 2,
+  "topic": "PostgreSQL 17 — SQL Language and Advanced Features tutorials",
+  "files": [
+    {
+      "path": "core/tutorial-sql.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-sql.html",
+      "title": "Chapter 2. The SQL Language",
+      "selector": "#docContent > div.chapter",
+      "sha256": "db67ff2d7bf3732aaf1980d1f4bc65a77e0756a017d73372eba0aaade5a362fd"
+    },
+    {
+      "path": "core/tutorial-sql-intro.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-sql-intro.html",
+      "title": "2.1. Introduction",
+      "selector": "#docContent > div.sect1",
+      "sha256": "7b2262885b096b17318336672fa4ab6b5888835c7502e3e6bcf570ff2cd15ae4"
+    },
+    {
+      "path": "core/tutorial-concepts.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-concepts.html",
+      "title": "2.2. Concepts",
+      "selector": "#docContent > div.sect1",
+      "sha256": "b660018b85d9a239044c0884599f8192e78a079dc3f343b394a6182af2479a9d"
+    },
+    {
+      "path": "core/tutorial-table.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-table.html",
+      "title": "2.3. Creating a New Table",
+      "selector": "#docContent > div.sect1",
+      "sha256": "5ec8c69b7fe6278a92e78af29f409c455f475270b1a1dc317632e3c066b712eb"
+    },
+    {
+      "path": "core/tutorial-populate.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-populate.html",
+      "title": "2.4. Populating a Table With Rows",
+      "selector": "#docContent > div.sect1",
+      "sha256": "d36d1d05ae154d04bca45441a007de684ca143ff5d4e3c5a14193250ba9cdd9e"
+    },
+    {
+      "path": "core/tutorial-select.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-select.html",
+      "title": "2.5. Querying a Table",
+      "selector": "#docContent > div.sect1",
+      "sha256": "231546dd470e62f946310f55d3f09cb84d3a23e080ac814537304e2fd3c721f1"
+    },
+    {
+      "path": "core/tutorial-join.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-join.html",
+      "title": "2.6. Joins Between Tables",
+      "selector": "#docContent > div.sect1",
+      "sha256": "f680e6801d6d8e75f9f8888ad07729c122c39632a1f6d0be9b2252f7360db002"
+    },
+    {
+      "path": "core/tutorial-agg.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-agg.html",
+      "title": "2.7. Aggregate Functions",
+      "selector": "#docContent > div.sect1",
+      "sha256": "7942e9930a7aea5e2be70354249473b6cd2205d121ed12330dcff2e7f807bb65"
+    },
+    {
+      "path": "core/tutorial-update.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-update.html",
+      "title": "2.8. Updates",
+      "selector": "#docContent > div.sect1",
+      "sha256": "dc24ccc52a7e3c01fa7d8afeb4fd52805b0b2cb1f95af7f088fa24412dbce6d8"
+    },
+    {
+      "path": "core/tutorial-delete.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-delete.html",
+      "title": "2.9. Deletions",
+      "selector": "#docContent > div.sect1",
+      "sha256": "1badf2e4db3cb173ab409a6ed29b183c09ec58b39685827893fcd4ac1fe11066"
+    },
+    {
+      "path": "core/tutorial-advanced.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-advanced.html",
+      "title": "Chapter 3. Advanced Features",
+      "selector": "#docContent > div.chapter",
+      "sha256": "a6ea070f2cdbfadecfb8326e55a56309e3474ff66df15142e23224f94eac803f"
+    },
+    {
+      "path": "core/tutorial-advanced-intro.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-advanced-intro.html",
+      "title": "3.1. Introduction",
+      "selector": "#docContent > div.sect1",
+      "sha256": "e7ce95477e4704c4b9ffb3072916f99cf190a28aaaec7d0ed421eedc74559b3e"
+    },
+    {
+      "path": "core/tutorial-views.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-views.html",
+      "title": "3.2. Views",
+      "selector": "#docContent > div.sect1",
+      "sha256": "ce6c9a5b81a4cae619dcb6c40800f73728491fcf491711204a3ab649a8e44078"
+    },
+    {
+      "path": "core/tutorial-fk.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-fk.html",
+      "title": "3.3. Foreign Keys",
+      "selector": "#docContent > div.sect1",
+      "sha256": "30fba01744c1e6fcef7ac8c0d7b0882082a970fd06cf8b1dab9c8cb474418f09"
+    },
+    {
+      "path": "core/tutorial-transactions.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+      "title": "3.4. Transactions",
+      "selector": "#docContent > div.sect1",
+      "sha256": "e741ae36aee9096f867dd22cca060699ab88c4bf45241645557a330e78b8c24c"
+    },
+    {
+      "path": "core/tutorial-window.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-window.html",
+      "title": "3.5. Window Functions",
+      "selector": "#docContent > div.sect1",
+      "sha256": "03a39177464537deb9ba51e6f05e212fad1ef48b06e9f5f1c491e2ccae834233"
+    },
+    {
+      "path": "core/tutorial-inheritance.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-inheritance.html",
+      "title": "3.6. Inheritance",
+      "selector": "#docContent > div.sect1",
+      "sha256": "47c6d1466312e2866381d7b8a339cc16c1578ffb1f7ab5b3d798315c57cd24f5"
+    },
+    {
+      "path": "core/tutorial-conclusion.html",
+      "role": "document",
+      "source": "postgresql",
+      "lang": "en",
+      "access": "public",
+      "url": "https://www.postgresql.org/docs/17/tutorial-conclusion.html",
+      "title": "3.7. Conclusion",
+      "selector": "#docContent > div.sect1",
+      "sha256": "4f8f95d07292f38c2a98e99fbc82b02efbf8dd7afa6c7bda4babd4605af3a493"
+    }
+  ]
+}

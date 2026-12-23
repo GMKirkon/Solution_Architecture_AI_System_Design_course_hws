@@ -1,0 +1,120 @@
+{
+  "format": 2,
+  "topic": "The Python Tutorial, chapters 3–12",
+  "version": "3.12.13",
+  "homepage": "https://docs.python.org/release/3.12.13/tutorial/index.html",
+  "license_url": "https://docs.python.org/release/3.12.13/license.html",
+  "files": [
+    {
+      "path": "core/introduction.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/introduction.html",
+      "title": "3. An Informal Introduction to Python",
+      "selector": ".body",
+      "sha256": "3d65f49d965600117cb2e0ccde67da8d325e2207cc492dce7df5ecd90d42ca79"
+    },
+    {
+      "path": "core/controlflow.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/controlflow.html",
+      "title": "4. More Control Flow Tools",
+      "selector": ".body",
+      "sha256": "68843958f164e74ed43b83a33155a4d02cb8801c838b9800645f9356e08d13ef"
+    },
+    {
+      "path": "core/datastructures.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/datastructures.html",
+      "title": "5. Data Structures",
+      "selector": ".body",
+      "sha256": "567adc44e0308f6540d2211b1d7a075bacf22f97c21f72df0a72d183da0574f1"
+    },
+    {
+      "path": "core/modules.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/modules.html",
+      "title": "6. Modules",
+      "selector": ".body",
+      "sha256": "107b929ce14c842b5e057ee103df733752565856eeb1c9f3338a99ef5fe991ee"
+    },
+    {
+      "path": "core/inputoutput.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/inputoutput.html",
+      "title": "7. Input and Output",
+      "selector": ".body",
+      "sha256": "2173c3665f1d9bb29c52aa81f03e3ecdfd8d8f8011ace976ce48645a2ed548eb"
+    },
+    {
+      "path": "core/errors.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/errors.html",
+      "title": "8. Errors and Exceptions",
+      "selector": ".body",
+      "sha256": "813a4c2e3b416cc9eea7c9981c42c3e43f802242faa9bd6b6ef2552c74a8b0b5"
+    },
+    {
+      "path": "core/classes.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/classes.html",
+      "title": "9. Classes",
+      "selector": ".body",
+      "sha256": "ff0fd4767fc5cce20e330fd132ed50799661fbdf8db5d57eb6963137b1c6daba"
+    },
+    {
+      "path": "core/stdlib.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/stdlib.html",
+      "title": "10. Brief Tour of the Standard Library",
+      "selector": ".body",
+      "sha256": "04922eceeeba1c62c8f8da3e2b160cb35712c52a76f715e39e30ca68370aede6"
+    },
+    {
+      "path": "core/stdlib2.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/stdlib2.html",
+      "title": "11. Brief Tour of the Standard Library — Part II",
+      "selector": ".body",
+      "sha256": "760f88e8452151a37fbbb2dbd4c6c924bce1defef693de0b1269e8e35d4b3a43"
+    },
+    {
+      "path": "core/venv.html",
+      "role": "document",
+      "source": "python-docs",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.python.org/release/3.12.13/tutorial/venv.html",
+      "title": "12. Virtual Environments and Packages",
+      "selector": ".body",
+      "sha256": "ef75bc24a39b453ad08195d383dd71f9740219343346558f52691ecc691558fb"
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Поиск по учебным корпусам с точными ссылками на источники">
+  <title>Алгоархив — поиск по корпусам</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        Алгоархив
+      </a>
+      <p class="corpus-status" id="corpus-status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Подключаем корпус…</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="page-width workspace">
+    <header class="intro">
+      <h1>Поиск по корпусам<span>.</span></h1>
+      <p>Выбери корпус, задай вопрос и открой фрагмент первоисточника.</p>
+    </header>
+
+    <form id="query-form">
+      <div class="composer">
+        <div class="corpus-controls">
+          <div class="setting corpus-picker">
+            <label for="corpus" id="corpus-label">Корпус</label>
+            <select id="corpus" name="corpus" disabled></select>
+          </div>
+          <div class="setting corpus-picker" id="second-corpus-picker" hidden>
+            <label for="second-corpus">Второй корпус</label>
+            <select id="second-corpus" name="second-corpus" disabled></select>
+          </div>
+          <button type="button" class="button button-secondary" id="compare-toggle"
+            aria-pressed="false" aria-controls="second-corpus-picker" hidden>Сравнить корпуса</button>
+        </div>
+        <label for="query">Что найти?</label>
+        <textarea id="query" name="query" rows="2" maxlength="2000" required
+          placeholder="Вопрос к выбранному корпусу"></textarea>
+        <div class="composer-footer">
+          <div class="actions">
+            <button type="submit" class="button button-primary" value="search" id="search-button" disabled>
+              <span id="search-label">Найти разделы</span> <span aria-hidden="true">↗</span>
+            </button>
+            <button type="submit" class="button button-secondary" value="answer" id="answer-button"
+              aria-describedby="codex-status" disabled>Ответ через Codex</button>
+            <button type="submit" class="button button-secondary" value="route" id="route-button"
+              aria-describedby="codex-status" disabled>Исследовать по разделам</button>
+            <button type="submit" class="button button-secondary" value="rst" id="rst-button"
+              aria-describedby="codex-status" disabled>Исследовать по RST</button>
+            <button type="submit" class="button button-secondary" value="hybrid-rst" id="hybrid-rst-button"
+              aria-describedby="codex-status" title="Переходить по ссылкам в другие документы" disabled>Гибридный RST</button>
+          </div>
+          <div class="shortcut" aria-label="Горячая клавиша поиска: Command или Control и Enter">
+            <kbd>⌘</kbd><kbd>↵</kbd>
+          </div>
+        </div>
+      </div>
+      <div class="examples" id="examples" aria-label="Примеры вопросов" hidden></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+
+    <div class="work-grid" id="work-grid">
+      <aside class="settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Параметры</h2>
+        <div class="setting">
+          <label for="mode">Ранжирование</label>
+          <select id="mode" name="mode" form="query-form">
+            <option value="structure" selected>Дерево разделов</option>
+            <option value="baseline">Фиксированные окна</option>
+          </select>
+        </div>
+
+        <div class="setting select-count">
+          <label for="top-k">Лимит разделов</label>
+          <select id="top-k" name="k" form="query-form">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5" selected>5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+
+        <label class="context-toggle" for="extra-context">
+          <span>
+            <span class="context-label">Дополнительный контекст</span>
+            <span class="setting-note">Пояснения и входящие ссылки</span>
+          </span>
+          <input type="checkbox" id="extra-context" name="extra_context" form="query-form">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <p class="codex-status" id="codex-status">Проверяем доступность Codex…</p>
+        <noscript><p class="codex-status">Для запросов включи JavaScript.</p></noscript>
+      </aside>
+
+      <section class="results" aria-labelledby="results-heading" id="results-panel">
+        <div class="results-heading">
+          <h2 id="results-heading" tabindex="-1">Результаты</h2>
+          <p id="result-summary" class="result-summary" role="status" hidden></p>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <span class="empty-mark" aria-hidden="true">↗</span>
+          <p>Введи свой запрос или запусти один из примеров.</p>
+        </div>
+        <div class="pending" id="pending" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="pending-message"></span>
+        </div>
+        <div id="answer-results"></div>
+        <div id="additional"></div>
+        <div id="hits" class="hits"></div>
+        <div id="comparison-results" class="comparison-results"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

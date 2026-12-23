@@ -1,0 +1,1697 @@
+{
+  "config": {
+    "dataset_sha256": {
+      "eval/document_route.jsonl": "bd8426479dcc514e5512e60fba0f74e720cce119eab50ed472163dbfad8686ab"
+    },
+    "snapshot_id": "7c55e50ef941df4ab149fe33ef5fad6d90ecf493d98c061ac4689f56607e6cd9",
+    "matrix_id": "5b0c3dc79cba5e70be542a7ed84cbd07bd3a5fa53fc9ad8fc3fa609d4c688b4e",
+    "role": "user",
+    "mode": "structure",
+    "retrieval": "dense",
+    "k": 5,
+    "extra_context": true,
+    "answer_model": "gpt-6.2-sol",
+    "budgets": {
+      "route": 8,
+      "rst": 8,
+      "hybrid_rst": 8
+    },
+    "codex_cli": {
+      "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+      "version": "codex-cli 0.179.0",
+      "provider_config": "built-in (--ignore-user-config)"
+    },
+    "answer_reasoning_effort": "low",
+    "judge_model": "gpt-6.3-astra",
+    "judge_rubric_sha256": "9e8af3f1f8f4ffef976f7b063bd9f7cdf8f141f7745e994b88f8fcd7a1635312",
+    "judge_reasoning_effort": "max"
+  },
+  "strategies": {
+    "route": {
+      "metrics": {
+        "answer_accuracy": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "fully_supported_answers": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "supported_claims": {
+          "count": 22,
+          "total": 22,
+          "rate": 1.0
+        },
+        "correct_refusals": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_refusals": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "execution_errors": {
+          "count": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "complete_seed_evidence": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "complete_final_evidence": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "observed_failed_tool_calls": 0,
+        "total_tool_calls": 20,
+        "total_follow_attempts": 0,
+        "total_successful_follows": 0,
+        "rst_content_replacements": 0,
+        "complete_seed_document_scope": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "complete_reached_document_scope": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "median_elapsed_ms": 27872.0
+      },
+      "cases": [
+        {
+          "id": "route-01",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Все три варианта описаны верно. Указаны порядок обновления пар, проверка устаревшего расстояния и ограничение применимости оптимизации.",
+          "claims": [
+            {
+              "claim": "В реализации Дейкстры с set при успешной релаксации старую пару удаляют до обновления расстояния.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L81-L85",
+              "quote": "for each successful relaxation we first remove the old pair, and then after the relaxation add the new pair into the queue.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с set после обновления расстояния вставляют новую пару.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L81-L85",
+              "quote": "then after the relaxation add the new pair into the queue.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue при успешной релаксации старую пару оставляют в очереди.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "We simply don't delete the old pair from the queue.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue при успешной релаксации добавляют новую пару с обновлённым расстоянием.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L102-L134",
+              "quote": "if (d[v] + len < d[to]) {\n                d[to] = d[v] + len;\n                p[to] = v;\n                q.push({d[to], to});",
+              "verified_support": true
+            },
+            {
+              "claim": "После извлечения пары из priority_queue проверка if (d_v != d[v]) пропускает её, если записанное расстояние отличается от текущего.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L102-L134",
+              "quote": "int v = q.top().second;\n        int d_v = q.top().first;\n        q.pop();\n        if (d_v != d[v])\n            continue;",
+              "verified_support": true
+            },
+            {
+              "claim": "Из рассматриваемых реализаций оптимизация Getting rid of pairs применима только к set.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L151-L152",
+              "quote": "Since we only can remove from `set`, this optimization is only applicable for the `set` method, and doesn't work with `priority_queue` implementation.",
+              "verified_support": true
+            },
+            {
+              "claim": "В варианте Getting rid of pairs хранят только индексы вершин.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "don't store pairs in the containers, but only the vertex indices.",
+              "verified_support": true
+            },
+            {
+              "claim": "В варианте Getting rid of pairs вершины сравнивают по расстояниям из d[].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "it must compare two vertices using the distances stored in $d[]$.",
+              "verified_support": true
+            },
+            {
+              "claim": "В варианте Getting rid of pairs вершину удаляют до обновления расстояния и вставляют обратно после него.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L146-L149",
+              "quote": "As before, we need to remove the vertex before we relax it, and then insert it again afterwards.",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 29347,
+          "tool_calls": 4,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "В статье CP-Algorithms про разреженную Дейкстру сравни три варианта: что происходит со старой парой при успешной релаксации в set и priority_queue, какая проверка отсекает устаревшие пары и к какому контейнеру применима оптимизация Getting rid of pairs?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#set"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            }
+          ],
+          "seed_evidence": [
+            4
+          ],
+          "read_evidence": [
+            1,
+            2,
+            3
+          ],
+          "final_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "seed_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reached_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "follow_attempts": 0,
+          "followed_documents": []
+        },
+        {
+          "id": "route-02",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Верно указаны условие остановки Краскала, смысл счётчика added, проверка невозможности соединения городов и вывод программы. Размер остова в N−1 рёбер отражён в условии остановки.",
+          "claims": [
+            {
+              "claim": "CP-Algorithms предлагает остановить цикл Краскала, когда в остов добавлено N−1 рёбер.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/mst_kruskal_with_dsu.md#L79",
+              "quote": "since the MST will contain exactly $N-1$ edges, we can stop the for loop once we found that many.",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation из USACO Guide added считает успешные объединения в СНМ.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "int added = 0;\n\tfor (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation из USACO Guide после перебора дорог проверяют added != city_num - 1.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "for (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}\n\n\tif (added != city_num - 1) {",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation условие added != city_num - 1 после перебора дорог означает невозможность соединить все города.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "int added = 0;\n\tfor (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}\n\n\tif (added != city_num - 1) {\n\t\tcout << \"IMPOSSIBLE\" << endl;",
+              "verified_support": true
+            },
+            {
+              "claim": "При выполнении условия added != city_num - 1 C++-решение Road Reparation печатает IMPOSSIBLE.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "if (added != city_num - 1) {\n\t\tcout << \"IMPOSSIBLE\" << endl;",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 26397,
+          "tool_calls": 6,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Для Краскала с СНМ сравни два источника. Какое условие досрочной остановки даёт CP-Algorithms, и по какой проверке в C++-решении Road Reparation из USACO Guide определяют, что соединить города невозможно? Что тогда печатают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#minimum-spanning-tree-kruskal-with-disjoint-set-union"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#implementation"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [
+            1,
+            2
+          ],
+          "final_evidence": [
+            1,
+            2
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/01_bfs.md",
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [
+            2
+          ],
+          "reached_document_evidence": [
+            1,
+            2
+          ],
+          "follow_attempts": 0,
+          "followed_documents": []
+        },
+        {
+          "id": "route-03",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Правильно указаны оба направления добавления в дек, начало восстановления пути, условие завершения обхода предков и назначение разворота списка.",
+          "claims": [
+            {
+              "claim": "В варианте 0–1 BFS с одним deque при улучшении расстояния по ребру веса 0 вершину добавляют в начало дека посредством push_front.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/01_bfs.md#L85-L86",
+              "quote": "with a single `deque`, pushing to the front for weight $0$ and to the back for weight $1$, so that `push_front` and `push_back` play the roles of $q_0$ and $q_1$.",
+              "verified_support": true
+            },
+            {
+              "claim": "В варианте 0–1 BFS с одним deque при улучшении расстояния по ребру веса 1 вершину добавляют в конец дека посредством push_back.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/01_bfs.md#L85-L86",
+              "quote": "with a single `deque`, pushing to the front for weight $0$ and to the back for weight $1$, so that `push_front` and `push_back` play the roles of $q_0$ and $q_1$.",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS восстановление пути начинают с целевой вершины u.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])\n            path.push_back(v);",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS цепочка предков достижимой вершины ведёт к источнику s.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L38-L62",
+              "quote": "q.push(s);\n    used[s] = true;\n    p[s] = -1;\n    while (!q.empty()) {\n        int v = q.front();\n        q.pop();\n        for (int u : adj[v]) {\n            if (!used[u]) {\n                used[u] = true;\n                q.push(u);\n                d[u] = d[v] + 1;\n                p[u] = v;",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS у источника s значение p[s] равно −1.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L38-L62",
+              "quote": "q.push(s);\n    used[s] = true;\n    p[s] = -1;",
+              "verified_support": true
+            },
+            {
+              "claim": "При восстановлении пути в обычном BFS переходят по p[v] и останавливаются, когда v становится равным −1.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])\n            path.push_back(v);",
+              "verified_support": true
+            },
+            {
+              "claim": "При восстановлении пути в обычном BFS последнюю вершину цепочки перед −1 также включают в список.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])\n            path.push_back(v);",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS список разворачивают, чтобы вывести путь от источника к целевой вершине u.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])\n            path.push_back(v);\n        reverse(path.begin(), path.end());\n        cout << \"Path: \";\n        for (int v : path)\n            cout << v << \" \";",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 29531,
+          "tool_calls": 6,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Сопоставь два места CP-Algorithms. Если по весам 0 и 1 расстояние удалось улучшить, куда варианты 0–1 BFS кладут вершину в одном deque? В статье про обычный BFS от какой вершины начинается восстановление пути, где обрывается цепочка предков и зачем её разворачивают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+                "offset": 3200
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#breadth-first-search"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#implementation"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [
+            1,
+            2
+          ],
+          "final_evidence": [
+            1,
+            2
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/01_bfs.md",
+            "core/cp-algorithms/src/graph/breadth-first-search.md",
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [
+            1,
+            2
+          ],
+          "follow_attempts": 0,
+          "followed_documents": []
+        },
+        {
+          "id": "route-04",
+          "answerable": false,
+          "status": "refusal",
+          "elapsed_ms": 19832,
+          "tool_calls": 4,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Какая точная версия GCC указана рядом со ссылкой на технический отчёт 2007 года в разделе priority_queue статьи CP-Algorithms о разреженной Дейкстре?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [],
+          "final_evidence": [],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [],
+          "follow_attempts": 0,
+          "followed_documents": []
+        }
+      ]
+    },
+    "rst": {
+      "metrics": {
+        "answer_accuracy": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "fully_supported_answers": {
+          "count": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "supported_claims": {
+          "count": 14,
+          "total": 15,
+          "rate": 0.9333333333333333
+        },
+        "correct_refusals": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_refusals": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "execution_errors": {
+          "count": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "complete_seed_evidence": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "complete_final_evidence": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "observed_failed_tool_calls": 4,
+        "total_tool_calls": 18,
+        "total_follow_attempts": 0,
+        "total_successful_follows": 0,
+        "rst_content_replacements": 4,
+        "complete_seed_document_scope": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "complete_reached_document_scope": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "median_elapsed_ms": 25525.0
+      },
+      "cases": [
+        {
+          "id": "route-01",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Все ожидаемые факты переданы верно. Описаны оба способа обработки старых пар, проверка актуальности и ограничение оптимизации Getting rid of pairs.",
+          "claims": [
+            {
+              "claim": "В реализации CP-Algorithms с set при успешной релаксации старую пару (d[to], to) удаляют до обновления d[to].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L50-L79",
+              "quote": "if (d[v] + len < d[to]) {\n                q.erase({d[to], to});\n                d[to] = d[v] + len;",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с set после обновления расстояния вставляют пару с новым значением d[to].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L50-L79",
+              "quote": "d[to] = d[v] + len;\n                p[to] = v;\n                q.insert({d[to], to});",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации CP-Algorithms с priority_queue старую пару оставляют в очереди.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "We simply don't delete the old pair from the queue.",
+              "verified_support": true
+            },
+            {
+              "claim": "В priority_queue при успешной релаксации добавляют новую пару для той же вершины с изменённым расстоянием.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "We simply don't delete the old pair from the queue.\nAs a result a vertex can appear multiple times with different distance in the queue at the same time.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue актуальность пары проверяют после её извлечения.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "at the beginning of each iteration, after extracting the next pair, we check if it is an important pair or if it is already an old and handled pair.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue пару (dist, v) пропускают, если dist != d[v].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "Among these pairs we are only interested in the pairs where the first element is equal to the corresponding value in $d[]$, all the other pairs are old.",
+              "verified_support": true
+            },
+            {
+              "claim": "Оптимизация Getting rid of pairs применима только к реализации с set.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L151-L152",
+              "quote": "Since we only can remove from `set`, this optimization is only applicable for the `set` method, and doesn't work with `priority_queue` implementation.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs вместо пар хранят только индексы вершин.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "you don't store pairs in the containers, but only the vertex indices.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs вершины сравнивают по расстояниям из d[].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "it must compare two vertices using the distances stored in $d[]$.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs вершину удаляют перед изменением её расстояния.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L146-L149",
+              "quote": "we need to remove the vertex before we relax it",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs после обновления расстояния вершину вставляют обратно.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L146-L149",
+              "quote": "we need to remove the vertex before we relax it, and then insert it again afterwards.",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 29246,
+          "tool_calls": 5,
+          "failed_tool_calls": 1,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "В статье CP-Algorithms про разреженную Дейкстру сравни три варианта: что происходит со старой парой при успешной релаксации в set и priority_queue, какая проверка отсекает устаревшие пары и к какому контейнеру применима оптимизация Getting rid of pairs?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation"
+              },
+              "error": "Инструмент MCP вернул ошибку."
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#set"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#getting-rid-of-pairs"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            }
+          ],
+          "seed_evidence": [
+            4
+          ],
+          "read_evidence": [
+            1,
+            4
+          ],
+          "final_evidence": [
+            1,
+            4
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "seed_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reached_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "rst_changes": []
+        },
+        {
+          "id": "route-02",
+          "answerable": true,
+          "status": "answer",
+          "correct": false,
+          "reason": "Проверка и вывод USACO Guide описаны верно. Пропущено условие CP-Algorithms о возможности остановиться после выбора N−1 ребра, поскольку столько рёбер содержит остовное дерево. Единственный приведённый фрагмент относится к USACO Guide.",
+          "claims": [
+            {
+              "claim": "В C++-решении Road Reparation из USACO Guide после перебора всех дорог проверяют условие added != city_num - 1.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "for (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}\n\n\tif (added != city_num - 1) {",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation переменная added считает успешные объединения в СНМ.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "int added = 0;\n\tfor (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation при added != city_num - 1 печатают IMPOSSIBLE.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "if (added != city_num - 1) {\n\t\tcout << \"IMPOSSIBLE\" << endl;",
+              "verified_support": true
+            },
+            {
+              "claim": "В доступных фрагментах нет подтверждения условия досрочной остановки из CP-Algorithms.",
+              "supported": false,
+              "url": null,
+              "quote": null,
+              "verified_support": false
+            }
+          ],
+          "fully_supported": false,
+          "elapsed_ms": 24901,
+          "tool_calls": 5,
+          "failed_tool_calls": 1,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Для Краскала с СНМ сравни два источника. Какое условие досрочной остановки даёт CP-Algorithms, и по какой проверке в C++-решении Road Reparation из USACO Guide определяют, что соединить города невозможно? Что тогда печатают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#implementation"
+              },
+              "error": "Инструмент MCP вернул ошибку."
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [
+            2
+          ],
+          "final_evidence": [
+            2
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [
+            2
+          ],
+          "reached_document_evidence": [
+            2
+          ],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx"
+          ],
+          "rst_changes": [
+            {
+              "step": 3,
+              "document_id": "core/usaco-guide/content/4_Gold/MST.mdx",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [
+                "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              ],
+              "closed_sections": [
+                "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              ],
+              "active_fragments": 10
+            }
+          ]
+        },
+        {
+          "id": "route-03",
+          "answerable": true,
+          "status": "refusal",
+          "elapsed_ms": 26149,
+          "tool_calls": 5,
+          "failed_tool_calls": 2,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Сопоставь два места CP-Algorithms. Если по весам 0 и 1 расстояние удалось улучшить, куда варианты 0–1 BFS кладут вершину в одном deque? В статье про обычный BFS от какой вершины начинается восстановление пути, где обрывается цепочка предков и зачем её разворачивают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#algorithm"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+              },
+              "error": "Инструмент MCP вернул ошибку."
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#applications-of-bfs"
+              },
+              "error": "Инструмент MCP вернул ошибку."
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#dijkstra-algorithm"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [],
+          "final_evidence": [],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "rst_changes": [
+            {
+              "step": 2,
+              "document_id": "core/cp-algorithms/src/graph/dijkstra.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [],
+              "closed_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#implementation",
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#proof"
+              ],
+              "active_fragments": 12
+            },
+            {
+              "step": 5,
+              "document_id": "core/cp-algorithms/src/graph/dijkstra.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#dijkstra-algorithm"
+              ],
+              "closed_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#algorithm"
+              ],
+              "active_fragments": 3
+            }
+          ]
+        },
+        {
+          "id": "route-04",
+          "answerable": false,
+          "status": "refusal",
+          "elapsed_ms": 18176,
+          "tool_calls": 3,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Какая точная версия GCC указана рядом со ссылкой на технический отчёт 2007 года в разделе priority_queue статьи CP-Algorithms о разреженной Дейкстре?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [],
+          "final_evidence": [],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "rst_changes": [
+            {
+              "step": 2,
+              "document_id": "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [],
+              "closed_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#set"
+              ],
+              "active_fragments": 6
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_rst": {
+      "metrics": {
+        "answer_accuracy": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "fully_supported_answers": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "supported_claims": {
+          "count": 22,
+          "total": 24,
+          "rate": 0.9166666666666666
+        },
+        "correct_refusals": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_refusals": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "execution_errors": {
+          "count": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "complete_seed_evidence": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "complete_final_evidence": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "observed_failed_tool_calls": 1,
+        "total_tool_calls": 22,
+        "total_follow_attempts": 3,
+        "total_successful_follows": 3,
+        "rst_content_replacements": 4,
+        "complete_seed_document_scope": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "complete_reached_document_scope": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "median_elapsed_ms": 33810.5
+      },
+      "cases": [
+        {
+          "id": "route-01",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Верно описаны обновление пар в обоих контейнерах, проверка устаревших записей и ограничение оптимизации Getting rid of pairs.",
+          "claims": [
+            {
+              "claim": "В реализации Дейкстры с set при успешной релаксации старую пару (d[to], to) удаляют до обновления d[to].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L50-L79",
+              "quote": "if (d[v] + len < d[to]) {\n                q.erase({d[to], to});\n                d[to] = d[v] + len;",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с set после обновления расстояния вставляют пару с новым расстоянием.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L50-L79",
+              "quote": "d[to] = d[v] + len;\n                p[to] = v;\n                q.insert({d[to], to});",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue при успешной релаксации старую пару оставляют в очереди.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "We simply don't delete the old pair from the queue.",
+              "verified_support": true
+            },
+            {
+              "claim": "В priority_queue добавляют новую пару с изменённым расстоянием для той же вершины.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "We simply don't delete the old pair from the queue.\nAs a result a vertex can appear multiple times with different distance in the queue at the same time.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue актуальность пары проверяют после её извлечения.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "after extracting the next pair, we check if it is an important pair or if it is already an old and handled pair.",
+              "verified_support": true
+            },
+            {
+              "claim": "В реализации с priority_queue пару (dist, v) пропускают при dist != d[v].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L89-L96",
+              "quote": "Among these pairs we are only interested in the pairs where the first element is equal to the corresponding value in $d[]$, all the other pairs are old.",
+              "verified_support": true
+            },
+            {
+              "claim": "Оптимизация Getting rid of pairs применима только к реализации с set.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L151-L152",
+              "quote": "this optimization is only applicable for the `set` method, and doesn't work with `priority_queue` implementation.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs в контейнере хранят только индексы вершин.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "don't store pairs in the containers, but only the vertex indices.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs вершины сравнивают по расстояниям из d[].",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L142-L144",
+              "quote": "it must compare two vertices using the distances stored in $d[]$.",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs вершину удаляют до изменения её расстояния.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L146-L149",
+              "quote": "we need to remove the vertex before we relax it",
+              "verified_support": true
+            },
+            {
+              "claim": "При оптимизации Getting rid of pairs после релаксации вершину вставляют обратно.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/dijkstra_sparse.md#L146-L149",
+              "quote": "we need to remove the vertex before we relax it, and then insert it again afterwards.",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 31540,
+          "tool_calls": 5,
+          "failed_tool_calls": 1,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "В статье CP-Algorithms про разреженную Дейкстру сравни три варианта: что происходит со старой парой при успешной релаксации в set и priority_queue, какая проверка отсекает устаревшие пары и к какому контейнеру применима оптимизация Getting rid of pairs?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation"
+              },
+              "error": "Инструмент MCP вернул ошибку."
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#set"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#getting-rid-of-pairs"
+              }
+            }
+          ],
+          "seed_evidence": [
+            4
+          ],
+          "read_evidence": [
+            1,
+            4
+          ],
+          "final_evidence": [
+            1,
+            4
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "seed_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reached_document_evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md"
+          ],
+          "rst_changes": []
+        },
+        {
+          "id": "route-02",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Правильно указано число рёбер для завершения остова. Для Road Reparation верно описаны счётчик успешных объединений, итоговая проверка и вывод при невозможности соединить города.",
+          "claims": [
+            {
+              "claim": "CP-Algorithms предлагает остановить цикл Краскала, когда в остов добавлено N−1 ребро.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/mst_kruskal_with_dsu.md#L79",
+              "quote": "since the MST will contain exactly $N-1$ edges, we can stop the for loop once we found that many.",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation из USACO Guide переменная added считает успешные объединения в СНМ.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "int added = 0;\n\tfor (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation после обработки всех дорог проверяют added != city_num - 1.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "for (Road &r : roads) {\n\t\tbool status = cities.unite(r.c1, r.c2);\n\t\tmin_cost += status * r.cost;\n\t\tadded += status;\n\t}\n\n\tif (added != city_num - 1) {",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation истинность условия added != city_num - 1 означает невозможность соединить все города.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "if (added != city_num - 1) {\n\t\tcout << \"IMPOSSIBLE\" << endl;",
+              "verified_support": true
+            },
+            {
+              "claim": "В C++-решении Road Reparation при added != city_num - 1 программа печатает IMPOSSIBLE.",
+              "supported": true,
+              "url": "https://github.com/cpinitiative/usaco-guide/blob/5719aa4fc9074c1a2694f66e51743d57fe4462df/content/4_Gold/MST.mdx#L92-L163",
+              "quote": "if (added != city_num - 1) {\n\t\tcout << \"IMPOSSIBLE\" << endl;",
+              "verified_support": true
+            }
+          ],
+          "fully_supported": true,
+          "elapsed_ms": 36081,
+          "tool_calls": 5,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Для Краскала с СНМ сравни два источника. Какое условие досрочной остановки даёт CP-Algorithms, и по какой проверке в C++-решении Road Reparation из USACO Guide определяют, что соединить города невозможно? Что тогда печатают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              }
+            },
+            {
+              "tool": "follow_link",
+              "arguments": {
+                "link_id": "outgoing:141",
+                "missing_fact": "Условие досрочной остановки Краскала с СНМ",
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#implementation"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#implementation"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [
+            1,
+            2
+          ],
+          "final_evidence": [
+            1,
+            2
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [
+            2
+          ],
+          "reached_document_evidence": [
+            1,
+            2
+          ],
+          "follow_attempts": 1,
+          "followed_documents": [
+            "core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md"
+          ],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/MST.mdx"
+          ],
+          "rst_changes": [
+            {
+              "step": 3,
+              "document_id": "core/usaco-guide/content/4_Gold/MST.mdx",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [
+                "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals"
+              ],
+              "closed_sections": [
+                "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#solution-road-reparation"
+              ],
+              "active_fragments": 10
+            },
+            {
+              "step": 4,
+              "document_id": "core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md",
+              "new_document": true,
+              "replaced_content": true,
+              "opened_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#implementation"
+              ],
+              "closed_sections": [],
+              "active_fragments": 4
+            }
+          ]
+        },
+        {
+          "id": "route-03",
+          "answerable": true,
+          "status": "answer",
+          "correct": true,
+          "reason": "Оба алгоритма описаны верно. Чтобы установить, что последней перед разворотом записывают именно s и итоговый путь начинается с неё, требуется совместить два фрагмента обычного BFS.",
+          "claims": [
+            {
+              "claim": "В варианте 0–1 BFS с одним deque при улучшении расстояния по ребру веса 0 вершину добавляют в начало через push_front.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/01_bfs.md#L85-L86",
+              "quote": "with a single `deque`, pushing to the front for weight $0$ and to the back for weight $1$, so that `push_front` and `push_back` play the roles of $q_0$ and $q_1$.",
+              "verified_support": true
+            },
+            {
+              "claim": "В варианте 0–1 BFS с одним deque при улучшении расстояния по ребру веса 1 вершину добавляют в конец через push_back.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/01_bfs.md#L85-L86",
+              "quote": "with a single `deque`, pushing to the front for weight $0$ and to the back for weight $1$, so that `push_front` and `push_back` play the roles of $q_0$ and $q_1$.",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS восстановление пути начинают с целевой вершины u.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])\n            path.push_back(v);",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS при восстановлении пути переходят по предкам p[v] до значения −1.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "for (int v = u; v != -1; v = p[v])",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS у исходной вершины s значение предка равно −1.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L38-L62",
+              "quote": "int s; // source vertex\n\n    queue<int> q;\n    vector<bool> used(n);\n    vector<int> d(n), p(n);\n\n    q.push(s);\n    used[s] = true;\n    p[s] = -1;",
+              "verified_support": true
+            },
+            {
+              "claim": "При восстановлении пути в обычном BFS последней перед разворотом записывают исходную вершину s.",
+              "supported": false,
+              "url": null,
+              "quote": null,
+              "verified_support": false
+            },
+            {
+              "claim": "В обычном BFS собранный список вершин разворачивают.",
+              "supported": true,
+              "url": "https://github.com/cp-algorithms/cp-algorithms/blob/9392ad98aabadd2bc2feab65b91881918dfe560e/src/graph/breadth-first-search.md#L95-L107",
+              "quote": "reverse(path.begin(), path.end());",
+              "verified_support": true
+            },
+            {
+              "claim": "В обычном BFS список разворачивают, чтобы получить путь от исходной вершины s к целевой вершине u.",
+              "supported": false,
+              "url": null,
+              "quote": null,
+              "verified_support": false
+            }
+          ],
+          "fully_supported": false,
+          "elapsed_ms": 38292,
+          "tool_calls": 8,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Сопоставь два места CP-Algorithms. Если по весам 0 и 1 расстояние удалось улучшить, куда варианты 0–1 BFS кладут вершину в одном deque? В статье про обычный BFS от какой вершины начинается восстановление пути, где обрывается цепочка предков и зачем её разворачивают?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "follow_link",
+              "arguments": {
+                "link_id": "incoming:19",
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+                "missing_fact": "Куда deque вставляет вершину после улучшения по ребру веса 0 или 1?"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+                "offset": 3200
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+              }
+            },
+            {
+              "tool": "follow_link",
+              "arguments": {
+                "link_id": "outgoing:21",
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#implementation",
+                "missing_fact": "Начало, конец цепочки предков и разворот пути обычного BFS"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#implementation"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+                "offset": 3000
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [
+            1,
+            2
+          ],
+          "final_evidence": [
+            1,
+            2
+          ],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/01_bfs.md",
+            "core/cp-algorithms/src/graph/breadth-first-search.md",
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [
+            1,
+            2
+          ],
+          "follow_attempts": 2,
+          "followed_documents": [
+            "core/cp-algorithms/src/graph/01_bfs.md",
+            "core/cp-algorithms/src/graph/breadth-first-search.md"
+          ],
+          "rst_seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/usaco-guide/content/4_Gold/Shortest_Paths.mdx"
+          ],
+          "rst_changes": [
+            {
+              "step": 2,
+              "document_id": "core/cp-algorithms/src/graph/01_bfs.md",
+              "new_document": true,
+              "replaced_content": true,
+              "opened_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+              ],
+              "closed_sections": [],
+              "active_fragments": 10
+            },
+            {
+              "step": 3,
+              "document_id": "core/cp-algorithms/src/graph/01_bfs.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [],
+              "closed_sections": [],
+              "active_fragments": 2
+            },
+            {
+              "step": 5,
+              "document_id": "core/cp-algorithms/src/graph/breadth-first-search.md",
+              "new_document": true,
+              "replaced_content": true,
+              "opened_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#implementation"
+              ],
+              "closed_sections": [],
+              "active_fragments": 7
+            },
+            {
+              "step": 7,
+              "document_id": "core/cp-algorithms/src/graph/01_bfs.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [],
+              "closed_sections": [],
+              "active_fragments": 3
+            }
+          ]
+        },
+        {
+          "id": "route-04",
+          "answerable": false,
+          "status": "refusal",
+          "elapsed_ms": 19917,
+          "tool_calls": 4,
+          "failed_tool_calls": 0,
+          "steps": [
+            {
+              "tool": "search_sections",
+              "arguments": {
+                "query": "Какая точная версия GCC указана рядом со ссылкой на технический отчёт 2007 года в разделе priority_queue статьи CP-Algorithms о разреженной Дейкстре?",
+                "k": 5
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            },
+            {
+              "tool": "expand_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            },
+            {
+              "tool": "read_section",
+              "arguments": {
+                "section_id": "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+              }
+            }
+          ],
+          "seed_evidence": [],
+          "read_evidence": [],
+          "final_evidence": [],
+          "seed_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "reached_documents": [
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "seed_document_evidence": [],
+          "reached_document_evidence": [],
+          "follow_attempts": 0,
+          "followed_documents": [],
+          "rst_seed_documents": [
+            "core/study-notes/itmo-shortest-paths.ru.md",
+            "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+            "core/study-notes/itmo-union-find.ru.md"
+          ],
+          "rst_changes": [
+            {
+              "step": 3,
+              "document_id": "core/cp-algorithms/src/graph/dijkstra_sparse.md",
+              "new_document": false,
+              "replaced_content": true,
+              "opened_sections": [],
+              "closed_sections": [
+                "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#set"
+              ],
+              "active_fragments": 6
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "seed_parity": {
+    "route-01": true,
+    "route-02": true,
+    "route-03": true,
+    "route-04": true
+  }
+}

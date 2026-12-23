@@ -1,0 +1,38 @@
+[
+  {
+    "path": "core/lectures/2020s-algo2.pdf",
+    "role": "document",
+    "access": "public",
+    "lang": "ru",
+    "source": "cdkrot-teaching",
+    "title": "Конспект лекций по алгоритмам · первый курс, весна 2019/20",
+    "upstream_path": "teaching/2020s-algo2/conspect.pdf",
+    "url": "https://cdkrot.me/teaching/2020s-algo2/conspect.pdf",
+    "sha256": "242e359b0f94c97b5fbabf589f105ba21f577640b06c22d44058ae0776aba42e",
+    "page_ranges": [
+      [
+        6,
+        15
+      ],
+      [
+        29,
+        111
+      ]
+    ]
+  },
+  {
+    "path": "core/lectures/game-theory.pdf",
+    "role": "document",
+    "access": "public",
+    "lang": "en",
+    "source": "cdkrot-teaching",
+    "title": "Game Theory Stories",
+    "upstream_path": "Games/GameTheoryIntro.pdf",
+    "url": "https://cdn.jsdelivr.net/gh/cdkrot/TeachingMaterials@624022716d6c6c62de25f9fceb5cad71c48c5793/Games/GameTheoryIntro.pdf",
+    "source_urls": [
+      "https://github.com/cdkrot/TeachingMaterials/blob/624022716d6c6c62de25f9fceb5cad71c48c5793/Games/GameTheoryIntro.pdf"
+    ],
+    "sha256": "ad64af8c36b97bcf6c4829f1933f3aa3d0e1059056588d753903ce1bce461ee6",
+    "download_url": "https://raw.githubusercontent.com/cdkrot/TeachingMaterials/624022716d6c6c62de25f9fceb5cad71c48c5793/Games/GameTheoryIntro.pdf"
+  }
+]

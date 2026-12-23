@@ -1,0 +1,138 @@
+{
+  "format": 2,
+  "topic": "Django 5.2 — Getting started and writing your first app",
+  "files": [
+    {
+      "path": "core/intro.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/",
+      "title": "Getting started",
+      "selector": "article#docs-content",
+      "sha256": "3b976b544a6f09ddad162b1ba711361905d63991bbe3fc9a1a5a6da5f3088102"
+    },
+    {
+      "path": "core/overview.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/overview/",
+      "title": "Django at a glance",
+      "selector": "article#docs-content",
+      "sha256": "97fabfcdf77d55f29f340ad8e3b28b9b93432d7fb65dc5dc98d423e74d0d2cb4"
+    },
+    {
+      "path": "core/install.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/install/",
+      "title": "Quick install guide",
+      "selector": "article#docs-content",
+      "sha256": "616a317eec9320e35e5f2d48c297b5c50cfc8adcf7ea5e05ee9f540123ec64ee"
+    },
+    {
+      "path": "core/tutorial01.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/",
+      "title": "Writing your first Django app, part 1",
+      "selector": "article#docs-content",
+      "sha256": "ad39f0319b66f9a709cbdd1a7f735c02a707ca45a89f7cabefe283a088c76725"
+    },
+    {
+      "path": "core/tutorial02.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial02/",
+      "title": "Writing your first Django app, part 2",
+      "selector": "article#docs-content",
+      "sha256": "67ef745e85312c399f41330771da848139b39c482b566797be50399a48902438"
+    },
+    {
+      "path": "core/tutorial03.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial03/",
+      "title": "Writing your first Django app, part 3",
+      "selector": "article#docs-content",
+      "sha256": "09aeee3e13faa48db4e64dcb303ac019792f0dfff70f21cc5ae0a938415f6611"
+    },
+    {
+      "path": "core/tutorial04.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial04/",
+      "title": "Writing your first Django app, part 4",
+      "selector": "article#docs-content",
+      "sha256": "30348613611a01c466805e3f9ab57b502f4530d14abfce1df1d376f42f6fa793"
+    },
+    {
+      "path": "core/tutorial05.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial05/",
+      "title": "Writing your first Django app, part 5",
+      "selector": "article#docs-content",
+      "sha256": "eef13e7b4b81f0194500edf2ebde8149f2bd05a0ced37901be90d116e7c12d28"
+    },
+    {
+      "path": "core/tutorial06.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial06/",
+      "title": "Writing your first Django app, part 6",
+      "selector": "article#docs-content",
+      "sha256": "e0c82ceecc0fc2c4db986ed25f8145e247744c291f86b48665ea5c0ca1cc0092"
+    },
+    {
+      "path": "core/tutorial07.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial07/",
+      "title": "Writing your first Django app, part 7",
+      "selector": "article#docs-content",
+      "sha256": "f4d05922749b628d5f708c147aa13b465f43c74eb8f28dc6b375020c19bd1507"
+    },
+    {
+      "path": "core/tutorial08.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial08/",
+      "title": "Writing your first Django app, part 8",
+      "selector": "article#docs-content",
+      "sha256": "bef9a2a9f6963eb0f2db208ead4c472211dbb4069ac9a3e110d58e4c8786e097"
+    },
+    {
+      "path": "core/reusable-apps.html",
+      "role": "document",
+      "source": "django",
+      "lang": "en",
+      "access": "public",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/reusable-apps/",
+      "title": "Advanced tutorial: How to write reusable apps",
+      "selector": "article#docs-content",
+      "sha256": "7e4e6d3ad92dba4337b0f9a370265b9142929d1a5e47542e477366d86dbc2a90"
+    }
+  ]
+}

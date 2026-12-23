@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "topic": "Конституция Российской Федерации, публикация от 4 июля 2020 г.",
+  "files": [
+    {
+      "path": "core/constitution-2020.html",
+      "role": "document",
+      "source": "rossiyskaya-gazeta",
+      "lang": "ru",
+      "access": "public",
+      "url": "https://rg.ru/documents/2020/07/04/konstituciya-site-dok.html",
+      "title": "Конституция Российской Федерации",
+      "selector": "div[class^=\"PageDocumentContent_text__\"]",
+      "sha256": "dc7f6fde774150ab00c4efdc142f7f2f7e47b83f74c4dc47aace251751cb0d96",
+      "heading_selector": "h1, h2, h3:nth-of-type(n+3)"
+    }
+  ]
+}
