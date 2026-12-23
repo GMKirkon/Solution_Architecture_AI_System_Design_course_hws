@@ -168,12 +168,24 @@ kbd {
   text-align: center;
   font: 12px/1.6 var(--mono);
 }
+.example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 16px;
+  margin: 14px 0 0;
+}
+.setting.example-language-picker {
+  grid-template-columns: auto auto;
+  align-items: center;
+  margin: 0;
+}
+.setting.example-language-picker select { min-height: 33px; }
 .examples {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  margin: 14px 0 0;
 }
 .examples-label { font-size: 13px; margin-right: 5px; }
 .example {
@@ -185,7 +197,8 @@ kbd {
   color: #43465d;
   font-size: 13px;
 }
-.example:hover:not(:disabled) { background: var(--accent-pale); border-color: #cfc6f2; color: var(--accent-dark); }
+.example:hover:not(:disabled), .example[aria-pressed="true"] { background: var(--accent-pale); border-color: #cfc6f2; color: var(--accent-dark); }
+.language-hint { margin: 8px 0 0; font-size: 13px; }
 .form-error {
   margin: 14px 0 0;
   padding: 11px 14px;
@@ -328,7 +341,8 @@ kbd {
   align-items: start;
   gap: 20px;
 }
-.comparison-results.is-method-comparison:not(:empty) {
+.comparison-results.is-method-comparison:not(:empty),
+.comparison-results.is-language-comparison:not(:empty) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .comparison-column { min-width: 0; }
@@ -342,6 +356,8 @@ kbd {
 }
 .comparison-column > header h3 { margin: 0; overflow-wrap: anywhere; }
 .is-method-comparison .comparison-column > header { display: grid; }
+.is-language-comparison .comparison-column > header { display: grid; }
+.comparison-query { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 .is-method-comparison .comparison-method { margin: 0; min-height: 2.8em; font-size: 14px; }
 .is-method-comparison .result-summary { text-align: left; }
 .is-method-comparison .score { display: none; }
@@ -543,7 +559,8 @@ details.hit-fragments { margin-top: 11px; }
   .work-grid { grid-template-columns: 1fr; gap: 16px; padding-top: 22px; margin-top: 22px; }
   .settings { padding: 13px 15px; }
   .settings h2 { margin-bottom: 12px; }
-  .comparison-results:not(:empty), .comparison-results.is-method-comparison:not(:empty) {
+  .comparison-results:not(:empty), .comparison-results.is-method-comparison:not(:empty),
+  .comparison-results.is-language-comparison:not(:empty) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }

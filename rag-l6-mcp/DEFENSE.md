@@ -18,16 +18,18 @@
 ```sh
 uv sync --locked
 export HF_HOME="$PWD/artifacts/hf"
-uv run --locked python -m rag_lab.cli prepare --manifest ../rag-l6-corpus/manifest.json
 Q="$(python3 -c 'import json; print(next(x["query"] for x in map(json.loads, open("eval/dev.jsonl", encoding="utf-8")) if x["question_id"] == "dev-05"))')"
 uv run --locked python -m rag_lab.cli search --query "$Q" --extra-context
 uv run --locked python -m rag_lab.mcp_check --extra-context --output results/defense-sdk
 ```
 
-Живому Codex нужны авторизованный локальный CLI и доступ к модели. [Запуск GUI](../README.md#расширение-с-gui-codex-и-mcp) и [настройки парного пилота](README.md#поиск-по-разделам-с-codex) описаны в README.
+Для живого ответа войдите в Codex CLI из `PATH` и проверьте доступ к `gpt-6.2-sol`. На macOS можно добавить встроенный CLI приложения ChatGPT в `PATH`. [Запуск GUI](../README.md#расширение-с-gui-codex-и-mcp) и [настройки парного пилота](README.md#поиск-по-разделам-с-codex) описаны в README.
 
 ```sh
-uv run --locked python -m rag_lab.mcp_check --extra-context --demo --output results/defense-mcp
+# macOS с установленным приложением ChatGPT
+export PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin:$PATH"
+uv run --locked python -m rag_lab.mcp_check --extra-context --demo \
+  --model gpt-6.2-sol --output results/defense-mcp
 ```
 
 Готовые доказательства при повторе можно сохранить, указав новый каталог `--output results/defense-replay`. Для просмотра отчётов и сохранённого MCP-вызова сеть не нужна.

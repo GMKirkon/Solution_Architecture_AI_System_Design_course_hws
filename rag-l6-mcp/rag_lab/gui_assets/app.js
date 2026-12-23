@@ -6,6 +6,7 @@ const corpus = document.querySelector("#corpus");
 const secondCorpus = document.querySelector("#second-corpus");
 const compareToggle = document.querySelector("#compare-toggle");
 const compareMethodsToggle = document.querySelector("#compare-methods-toggle");
+const compareLanguagesToggle = document.querySelector("#compare-languages-toggle");
 const comparisonResults = document.querySelector("#comparison-results");
 const mode = document.querySelector("#mode");
 const topK = document.querySelector("#top-k");
@@ -25,6 +26,8 @@ const answerContainer = document.querySelector("#answer-results");
 const hitsContainer = document.querySelector("#hits");
 const extraContainer = document.querySelector("#additional");
 const examples = document.querySelector("#examples");
+const exampleLanguage = document.querySelector("#example-language");
+const languageHint = document.querySelector("#language-hint");
 const corpusStatus = document.querySelector("#corpus-status");
 const corpora = new Map();
 const lastResults = new Map();
@@ -33,30 +36,76 @@ const retrievalMethods = [
   ["full-text", "BM25", "Совпадения слов и токенов"],
   ["hybrid", "RRF", "Объединение рангов Dense и BM25"]
 ];
+const exampleLanguages = [
+  ["ru", "Русский"],
+  ["en", "English"],
+  ["zh-Hans", "中文"]
+];
 
 const algorithmsExamples = [
-  ["Дейкстра и очередь", "Базовая статья CP-Algorithms о Дейкстре отсылает к разреженному случаю. Где показано, как обойтись без decrease-key и что делать с устаревшей парой в очереди?", true],
-  ["Недостижимая вершина", "Что именно выводить, если в задаче Shortest Path на Library Checker путь из s в t отсутствует?"],
-  ["Сжатие пути в DSU", "В каком разделе CP-Algorithms собраны сжатие пути, объединение по рангу и итоговая сложность DSU?"]
+  ["Дейкстра и очередь", {
+    ru: "Базовая статья CP-Algorithms о Дейкстре отсылает к разреженному случаю. Где показано, как обойтись без decrease-key и что делать с устаревшей парой в очереди?",
+    en: "The main CP-Algorithms article on Dijkstra links to the sparse-graph case. Where does it explain how to avoid decrease-key and what to do with stale pairs in the queue?",
+    "zh-Hans": "CP-Algorithms 关于 Dijkstra 的主条目链接到了稀疏图版本。哪里说明了怎样省去 decrease-key 操作，以及如何处理优先队列中已过期的条目？"
+  }, true],
+  ["Недостижимая вершина", {
+    ru: "Что именно выводить, если в задаче Shortest Path на Library Checker путь из s в t отсутствует?",
+    en: "In Library Checker’s Shortest Path problem, what exactly should be printed if there is no path from s to t?",
+    "zh-Hans": "在 Library Checker 的 Shortest Path 题目中，如果从 s 到 t 没有路径，应该输出什么？"
+  }],
+  ["Сжатие пути в DSU", {
+    ru: "В каком разделе CP-Algorithms собраны сжатие пути, объединение по рангу и итоговая сложность DSU?",
+    en: "Which section of CP-Algorithms brings together path compression, union by rank, and the resulting complexity of DSU?",
+    "zh-Hans": "CP-Algorithms 的哪个小节把并查集的路径压缩、按秩合并以及两者结合后的时间复杂度联系起来了？"
+  }]
 ];
 
 const sampleQueries = {
   algorithms: algorithmsExamples,
   "algorithms-expanded": [
-    ["Рюкзак 0/1", "Как посчитать множество максимальной суммы стоимости, веса не больше W"],
-    ["Оптимизация DP", "I know where the best split for the middle column of a DP row occurs. When can I use this to bound the candidate splits for columns on either side, and which way do the bounds go?"],
+    ["Рюкзак 0/1", {
+      ru: "Как посчитать множество максимальной суммы стоимости, веса не больше W",
+      en: "How do I find the subset of maximum total value with total weight at most W?",
+      "zh-Hans": "怎样找出总重量不超过 W 且总价值最大的物品集合？"
+    }],
+    ["Оптимизация DP", {
+      ru: "Я знаю оптимальную точку разбиения для среднего столбца строки DP. Когда это знание позволяет ограничить поиск для столбцов слева и справа и какие границы оно даёт?",
+      en: "I know where the best split for the middle column of a DP row occurs. When can I use this to bound the candidate splits for columns on either side, and which way do the bounds go?",
+      "zh-Hans": "已知动态规划某一行中间一列的最优分割点。什么条件下可以用它缩小左右两侧各列的候选范围？两侧分别得到上界还是下界？"
+    }],
     ...algorithmsExamples
   ],
-  postgresql: [["Оконные функции", "How do window functions differ from regular aggregate functions in how they return rows?"]],
-  python: [["Список как стек", "How can a Python list be used as a last-in, first-out stack?"]],
-  "pro-git": [["Риски rebase", "Why should I avoid rebasing commits that I have already pushed and others may have based work on?"]],
-  constitution: [["Неприкосновенность жилища", "Когда можно войти в жилище против воли проживающих в нём людей?"]],
-  django: [["Миграции", "How does Django detect model changes and create the migration files before applying them?"]]
+  postgresql: [["Оконные функции", {
+    ru: "Чем оконные функции отличаются от обычных агрегатных функций по тому, какие строки они возвращают?",
+    en: "How do window functions differ from regular aggregate functions in how they return rows?",
+    "zh-Hans": "窗口函数和普通聚合函数在返回结果行方面有什么区别？"
+  }]],
+  python: [["Список как стек", {
+    ru: "Как использовать список Python в качестве стека с порядком «последним вошёл, первым вышел»?",
+    en: "How can a Python list be used as a last-in, first-out stack?",
+    "zh-Hans": "如何把 Python 列表用作后进先出的栈？"
+  }]],
+  "pro-git": [["Риски rebase", {
+    ru: "Почему следует избегать rebase коммитов, которые я уже отправил и на основе которых другие могли начать работу?",
+    en: "Why should I avoid rebasing commits that I have already pushed and others may have based work on?",
+    "zh-Hans": "为什么应该避免对已经推送、而且其他人可能已据此开展工作的提交执行 rebase？"
+  }]],
+  constitution: [["Неприкосновенность жилища", {
+    ru: "Когда можно войти в жилище против воли проживающих в нём людей?",
+    en: "When is it permitted to enter a home against the will of its residents?",
+    "zh-Hans": "在什么情况下可以违背居住者的意愿进入其住宅？"
+  }]],
+  django: [["Миграции", {
+    ru: "Как Django обнаруживает изменения моделей и создаёт файлы миграций перед их применением?",
+    en: "How does Django detect model changes and create the migration files before applying them?",
+    "zh-Hans": "Django 如何检测模型的变化，并在应用迁移之前生成迁移文件？"
+  }]]
 };
 
 let busy = false;
 let codexAvailable = false;
 let comparisonMode = null;
+let activeExample = null;
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -348,7 +397,7 @@ function renderRst(container, rst, steps) {
   showStep(0);
 }
 
-function renderAnswer(container, result, retrieval) {
+function renderAnswer(container, result, retrieval, language) {
   container.replaceChildren();
   if (typeof result.answer !== "string" || !result.answer.trim()) return;
 
@@ -361,6 +410,7 @@ function renderAnswer(container, result, retrieval) {
     header.append(chip);
   }
   const answerText = element("p");
+  if (language && result.citations?.length) answerText.lang = language;
   result.answer.split(/(`[^`\n]+`)/g).forEach((part, index) => {
     answerText.append(index % 2 ? element("code", "", part.slice(1, -1)) : document.createTextNode(part));
   });
@@ -393,7 +443,10 @@ function setBusy(running, answering, documentRoute = false) {
   field.readOnly = running;
   form.setAttribute("aria-busy", String(running));
   panel.setAttribute("aria-busy", String(running));
-  for (const control of [mode, topK, context, compareToggle, compareMethodsToggle, ...examples.querySelectorAll("button")]) {
+  for (const control of [
+    mode, topK, context, compareToggle, compareMethodsToggle, compareLanguagesToggle, exampleLanguage,
+    ...examples.querySelectorAll("button")
+  ]) {
     control.disabled = running;
   }
   corpus.disabled = running || corpora.size <= 1;
@@ -409,6 +462,7 @@ function setBusy(running, answering, documentRoute = false) {
       ? "Codex исследует связанные разделы через MCP…"
       : answering ? "Codex обращается к корпусу через MCP…"
       : comparisonMode === "methods" ? "Сравниваем Dense, BM25 и RRF…"
+      : comparisonMode === "languages" ? "Ищем по трём формулировкам вопроса…"
       : comparisonMode === "corpora" ? "Ищем разделы в обоих корпусах…" : "Ищем разделы в корпусе…";
   }
 }
@@ -482,6 +536,11 @@ function showComparison(selections, outcomes, answering) {
     column.setAttribute("aria-labelledby", title.id);
     header.append(title);
     if (selected.description) header.append(element("p", "muted comparison-method", selected.description));
+    if (selected.language) {
+      const question = element("p", "comparison-query", selected.query);
+      question.lang = selected.language;
+      header.append(question);
+    }
     column.append(header);
     const outcome = outcomes[index];
     if (outcome.status === "fulfilled") {
@@ -490,7 +549,7 @@ function showComparison(selections, outcomes, answering) {
       header.append(element("p", "result-summary", resultCount(hits) + duration(result.elapsed_ms)));
       if (answering) {
         const answer = element("div", "comparison-answer");
-        renderAnswer(answer, result, retrieval);
+        renderAnswer(answer, result, retrieval, selected.language);
         column.append(answer);
       }
       const sections = element("div", "hits");
@@ -510,6 +569,22 @@ function showComparison(selections, outcomes, answering) {
   }
 }
 
+function markActiveExample() {
+  const presets = sampleQueries[corpus.value] || [];
+  for (const [index, button] of examples.querySelectorAll("button").entries()) {
+    button.setAttribute("aria-pressed", String(presets[index] === activeExample));
+  }
+  languageHint.hidden = comparisonMode !== "languages" || activeExample !== null;
+  languageHint.textContent = presets.length
+    ? "Выбери готовый пример для сравнения на русском, английском и китайском."
+    : "Выбери корпус с готовыми примерами.";
+}
+
+function fillExample() {
+  field.value = activeExample[1][exampleLanguage.value];
+  field.lang = exampleLanguage.value;
+}
+
 function selectCorpus() {
   const selected = corpora.get(corpus.value);
   corpusStatus.lastElementChild.textContent = counted(selected.documents, ["документ", "документа", "документов"])
@@ -517,19 +592,26 @@ function selectCorpus() {
   corpusStatus.title = "Снимок " + selected.snapshot_id;
 
   const presets = sampleQueries[selected.id] || [];
+  if (!presets.includes(activeExample)) {
+    activeExample = null;
+    field.removeAttribute("lang");
+  }
   const exampleLabel = comparisonMode === "corpora" ? "Примеры · " + selected.label : "Примеры";
   examples.replaceChildren(element("span", "muted examples-label", exampleLabel));
-  examples.hidden = !presets.length;
-  for (const [label, query, extra = false] of presets) {
-    const example = element("button", "example", label);
+  document.querySelector("#example-controls").hidden = !presets.length;
+  for (const preset of presets) {
+    const example = element("button", "example", preset[0]);
     example.type = "button";
     example.addEventListener("click", () => {
-      field.value = query;
-      context.checked = extra;
+      activeExample = preset;
+      fillExample();
+      markActiveExample();
+      context.checked = preset[2] ?? false;
       form.requestSubmit(searchButton);
     });
     examples.append(example);
   }
+  markActiveExample();
 
   resetResults();
   const last = lastResults.get(selected.id);
@@ -555,12 +637,19 @@ async function fetchResult(endpoint, request) {
 }
 
 async function compareResults(request, selected, other, answering) {
-  const selections = comparisonMode === "corpora"
-    ? [selected, other].map(entry => ({label: entry.label, entry}))
-    : retrievalMethods.map(([retrieval, label, description]) => ({label, retrieval, description, entry: selected}));
-  const run = async ({entry, retrieval = "dense"}) => {
+  let selections;
+  if (comparisonMode === "corpora") {
+    selections = [selected, other].map(entry => ({label: entry.label, entry}));
+  } else if (comparisonMode === "methods") {
+    selections = retrievalMethods.map(([retrieval, label, description]) => ({label, retrieval, description, entry: selected}));
+  } else {
+    selections = exampleLanguages.map(([language, label]) => ({
+      label, language, query: activeExample[1][language], entry: selected
+    }));
+  }
+  const run = async ({entry, retrieval = "dense", query = request.query}) => {
     const result = await fetchResult(answering ? "/api/answer" : "/api/search", {
-      ...request, corpus: entry.id, retrieval
+      ...request, corpus: entry.id, retrieval, query
     });
     return {result, retrieval: validatedRetrieval(answering ? result.retrieval : result, entry)};
   };
@@ -577,7 +666,7 @@ async function compareResults(request, selected, other, answering) {
     outcomes = await Promise.allSettled(selections.map(run));
   }
   showComparison(selections, outcomes, answering);
-  if (comparisonMode === "methods") {
+  if (comparisonMode !== "corpora") {
     summary.textContent = selected.label;
     summary.hidden = false;
   }
@@ -589,6 +678,11 @@ async function submitQuery(event) {
   const selected = corpora.get(request.corpus);
   if (busy || !selected) return;
 
+  if (comparisonMode === "languages" && !activeExample) {
+    showError(languageHint.textContent);
+    examples.querySelector("button")?.focus();
+    return;
+  }
   if (!request.query) {
     showError("Введи вопрос для поиска.");
     field.focus();
@@ -644,17 +738,22 @@ function toggleComparison(nextMode) {
   comparisonMode = comparisonMode === nextMode ? null : nextMode;
   const comparingCorpora = comparisonMode === "corpora";
   const comparingMethods = comparisonMode === "methods";
+  const comparingLanguages = comparisonMode === "languages";
   compareToggle.setAttribute("aria-pressed", String(comparingCorpora));
   compareMethodsToggle.setAttribute("aria-pressed", String(comparingMethods));
+  compareLanguagesToggle.setAttribute("aria-pressed", String(comparingLanguages));
+  field.required = !comparingLanguages;
   document.querySelector("#second-corpus-picker").hidden = !comparingCorpora;
   document.querySelector("#corpus-label").textContent = comparingCorpora ? "Первый корпус" : "Корпус";
   document.querySelector("#search-label").textContent =
-    comparingCorpora ? "Найти в обоих" : comparingMethods ? "Найти тремя методами" : "Найти разделы";
+    comparingCorpora ? "Найти в обоих" : comparingMethods ? "Найти тремя методами"
+      : comparingLanguages ? "Найти на трёх языках" : "Найти разделы";
   document.querySelector("#work-grid").classList.toggle("is-comparing", comparisonMode !== null);
   comparisonResults.classList.toggle("is-method-comparison", comparingMethods);
+  comparisonResults.classList.toggle("is-language-comparison", comparingLanguages);
   document.querySelector("#codex-status").hidden = comparingCorpora;
   answerButton.hidden = comparingCorpora;
-  answerButton.textContent = comparingMethods ? "Получить 3 ответа Codex" : "Ответ через Codex";
+  answerButton.textContent = comparingMethods || comparingLanguages ? "Получить 3 ответа Codex" : "Ответ через Codex";
   routeButton.hidden = comparisonMode !== null;
   rstButton.hidden = comparisonMode !== null;
   hybridRstButton.hidden = comparisonMode !== null;
@@ -668,7 +767,18 @@ function toggleComparison(nextMode) {
 }
 compareToggle.addEventListener("click", () => toggleComparison("corpora"));
 compareMethodsToggle.addEventListener("click", () => toggleComparison("methods"));
-field.addEventListener("input", resetResults);
+compareLanguagesToggle.addEventListener("click", () => toggleComparison("languages"));
+exampleLanguage.addEventListener("change", () => {
+  if (!activeExample) return;
+  fillExample();
+  resetResults();
+});
+field.addEventListener("input", () => {
+  activeExample = null;
+  field.removeAttribute("lang");
+  markActiveExample();
+  resetResults();
+});
 for (const control of [mode, topK, context]) control.addEventListener("change", resetResults);
 
 field.addEventListener("keydown", event => {
@@ -692,6 +802,7 @@ async function loadStatus() {
     corpus.value = data.default_corpus;
     compareToggle.hidden = corpora.size < 2;
     compareMethodsToggle.hidden = corpora.size === 0;
+    compareLanguagesToggle.hidden = ![...corpora.keys()].some(id => sampleQueries[id]?.length);
     selectCorpus();
     corpusStatus.classList.add("is-ready");
     codexAvailable = data.codex_available === true;

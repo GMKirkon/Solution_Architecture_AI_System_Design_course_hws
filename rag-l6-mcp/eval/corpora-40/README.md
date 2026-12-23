@@ -49,7 +49,23 @@
 
 [Результаты по корпусам и типам](reranking.json) содержат Recall@100, nDCG@10 до и после, а также Hit@5 и MRR@10 после повторной оценки для всех трёх способов получить кандидатов в конфигурации B. Средний nDCG@10 вырос с 0,6137 до 0,7089 для Dense, с 0,6923 до 0,7213 для BM25 и с 0,6572 до 0,7153 для RRF. На PostgreSQL nDCG@10 снизился во всех трёх вариантах.
 
-Для повторного прогона используйте команду сравнения внизу, заменив compare-retrieval на compare-reranking и выбрав mode=structure. Выдача содержит исходный и новый ранг, из которого считаются Hit@5 и MRR@10 после cross-encoder.
+Из `rag-l6-mcp` запустите реранжирование для всех шести готовых индексов. Первый прогон загружает закреплённые веса cross-encoder и E5, если их ещё нет в кэше. Выходные файлы `reranking.json` содержат исходный и новый ранг.
+
+```sh
+(
+  set -e
+  export HF_HOME="$PWD/artifacts/hf"
+  for corpus in competitive-programming postgresql python pro-git constitution django; do
+    index="artifacts/corpora/$corpus/index"
+    if [ "$corpus" = competitive-programming ]; then
+      index=artifacts/index
+    fi
+    uv run --locked python -m rag_lab.cli compare-reranking --index "$index" \
+      --dataset "eval/corpora-40/$corpus.jsonl" --mode structure \
+      --out "results/corpora-40/$corpus/reranking.json"
+  done
+)
+```
 
 ## Поиск с Codex и MCP на общей подвыборке
 
@@ -67,24 +83,35 @@
 
 Одна выдача с одним поиском отклонена по контракту ID и учтена как промах. Все остальные 71 хода завершились с корректной выдачей. Гибридный RST совершил один успешный переход по ссылке. Три режима обхода получили одинаковые поисковые метрики на этой подвыборке. [Сводка с результатами по корпусам и ранжированными ID](llm-ranking.json).
 
-Чтобы повторить пилот, из rag-l6-mcp подготовьте все индексы по инструкции ниже, сохранив дополнительные снимки в artifacts/corpora/<корпус>/index. Пересчитайте structure.json для каждого корпуса по команде ниже и запустите авторизованный Codex CLI 0.179.0 на том же снимке.
+Для живого повтора сначала выполните [пересчёт ниже](#как-пересчитать). Он создаст шесть отчётов `structure.json` для поставляемых индексов и прогреет кэш E5. Войдите в Codex CLI версии `0.179.0` и проверьте доступ к `gpt-6.2-sol`. Укажите путь к этому CLI. Ранги и время живого повтора могут отличаться от сохранённой сводки.
 
-    uv run --locked python -m scripts.compare_llm_ranking --source-root . --codex /path/to/codex --jobs 4
+```sh
+uv run --locked python -m scripts.compare_llm_ranking --source-root . \
+  --codex /path/to/codex --jobs 4 --out results/corpora-40-llm-ranked
+```
+
+Флаг `--pilot` выполняет один пробный вызов после проверки входных файлов. Запуск с тем же каталогом и настройками продолжает сохранённый прогон.
 
 ## Как пересчитать
 
-Из каталога rag-l6-mcp с зависимостями, установленными по [корневому README](../../../README.md#новый-вопрос-и-пересборка-индекса). Перед запуском на дополнительном корпусе подготовьте его снимок по [инструкции](../../README.md#снимки-документации-для-сравнения).
+Из `rag-l6-mcp` после установки зависимостей выполните один блок для всех шести корпусов. Он использует готовые снимки из репозитория и записывает 18 отчётов. При первом запуске с пустым кэшем скачивается закреплённый E5. [Установка и кэш](../../../README.md#новый-вопрос-и-пересборка-индекса)
 
 ```sh
-export HF_HOME="$PWD/artifacts/hf"
-corpus=python
-index="artifacts/corpora/$corpus/rebuilt-index"
-
-for mode in baseline structure section_direct; do
-  uv run --locked python -m rag_lab.cli compare-retrieval --index "$index" \
-    --dataset "eval/corpora-40/$corpus.jsonl" --mode "$mode" \
-    --out "results/corpora-40/$corpus/$mode.json"
-done
+(
+  set -e
+  export HF_HOME="$PWD/artifacts/hf"
+  for corpus in competitive-programming postgresql python pro-git constitution django; do
+    index="artifacts/corpora/$corpus/index"
+    if [ "$corpus" = competitive-programming ]; then
+      index=artifacts/index
+    fi
+    for mode in baseline structure section_direct; do
+      uv run --locked python -m rag_lab.cli compare-retrieval --index "$index" \
+        --dataset "eval/corpora-40/$corpus.jsonl" --mode "$mode" \
+        --out "results/corpora-40/$corpus/$mode.json"
+    done
+  done
+)
 ```
 
-Для основного корпуса используйте corpus=competitive-programming и index=artifacts/index. Если дополнительный индекс уже собран в artifacts/corpora/<корпус>/index, укажите этот путь. CLI сохраняет топ-10 и ранг эталона по каждому вопросу. Генерация ответов для этого прогона не используется.
+CLI сохраняет метрики, топ-10 и полный ранг эталона по каждому вопросу. Файлы `structure.json` служат входом для пилота Codex.

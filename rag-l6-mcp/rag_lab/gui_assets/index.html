@@ -45,6 +45,8 @@
               aria-pressed="false" aria-controls="second-corpus-picker" hidden>Сравнить корпуса</button>
             <button type="button" class="button button-secondary" id="compare-methods-toggle"
               aria-pressed="false" aria-controls="comparison-results" hidden>Сравнить методы</button>
+            <button type="button" class="button button-secondary" id="compare-languages-toggle"
+              aria-pressed="false" aria-controls="comparison-results" hidden>Сравнить языки</button>
           </div>
         </div>
         <label for="query">Что найти?</label>
@@ -69,7 +71,18 @@
           </div>
         </div>
       </div>
-      <div class="examples" id="examples" aria-label="Примеры вопросов" hidden></div>
+      <div class="example-controls" id="example-controls" hidden>
+        <div class="setting example-language-picker">
+          <label for="example-language">Язык примера</label>
+          <select id="example-language">
+            <option value="ru" selected>Русский</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh-Hans" lang="zh-Hans">中文</option>
+          </select>
+        </div>
+        <div class="examples" id="examples" aria-label="Примеры вопросов"></div>
+      </div>
+      <p class="muted language-hint" id="language-hint" hidden></p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
 

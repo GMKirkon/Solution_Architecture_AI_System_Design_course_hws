@@ -36,13 +36,13 @@ Python 3.12 и `uv`. Исходный корпус находится в сос�
 uv sync --locked
 export HF_HOME="$PWD/artifacts/hf"
 uv run --locked python -m rag_lab.cli prepare --manifest ../rag-l6-corpus/manifest.json
-uv run --locked python -m rag_lab.cli index
-uv run --locked python -m rag_lab.cli evaluate
-uv run --locked python -m rag_lab.cli languages
+uv run --locked python -m rag_lab.cli index --out artifacts/rebuilt-index
+uv run --locked python -m rag_lab.cli evaluate --index artifacts/rebuilt-index --out artifacts/hw1-verification
+uv run --locked python -m rag_lab.cli languages --index artifacts/rebuilt-index
 uv run --locked pytest
 ```
 
-Первая сборка загружает открытый `intfloat/multilingual-e5-small` на ревизии `614241f622f53c4eeff9890bdc4f31cfecc418b3`. После загрузки для повторных прогонов можно задать `HF_HUB_OFFLINE=1`. При повторной сборке используйте свободный путь `index --out artifacts/rebuilt-index` и передайте его параметром `--index`. Сборка публикует готовый снимок целиком.
+Первая сборка загружает открытый `intfloat/multilingual-e5-small` на ревизии `614241f622f53c4eeff9890bdc4f31cfecc418b3`. После загрузки для повторных прогонов можно задать `HF_HUB_OFFLINE=1`. Для каждой пересборки укажите свободный путь в `index --out`, затем передайте этот путь в `--index`. Сборка публикует готовый снимок целиком.
 
 ## Расширенный спортпрог
 
@@ -53,8 +53,8 @@ uv run --locked pytest
 ```sh
 export HF_HOME="$PWD/artifacts/hf"
 uv run --locked python -m rag_lab.cli prepare --manifest ../rag-l6-corpus/manifest-expanded.json --out artifacts/expanded-corpus.json
-uv run --locked python -m rag_lab.cli index --prepared artifacts/expanded-corpus.json --out artifacts/expanded-index
-uv run --locked python -m rag_lab.cli search --index artifacts/expanded-index \
+uv run --locked python -m rag_lab.cli index --prepared artifacts/expanded-corpus.json --out artifacts/rebuilt-expanded-index
+uv run --locked python -m rag_lab.cli search --index artifacts/rebuilt-expanded-index \
   --query "Как посчитать множество максимальной суммы стоимости, веса не больше W"
 ```
 
@@ -62,7 +62,7 @@ uv run --locked python -m rag_lab.cli search --index artifacts/expanded-index \
 
 ## Снимки документации для сравнения
 
-У каждого корпуса свой снимок. Все пять используют ту же ревизию multilingual E5, окно в 256 токенов и перекрытие 32 токена. Поиск, агрегация и MCP остаются общими. [Манифесты с URL и SHA-256](scripts/corpora)
+Готовые индексы пяти дополнительных корпусов хранятся в `artifacts/corpora/<имя>/index`. Каждый включает нормализованный `corpus.json`, чанки и векторы. Все пять используют ту же ревизию multilingual E5, окно в 256 токенов и перекрытие 32 токена. [Манифесты с URL и SHA-256](scripts/corpora) · [Источники и лицензии](scripts/corpora/NOTICE.md)
 
 | Снимок | Что вошло |
 |---|---|
@@ -74,28 +74,23 @@ uv run --locked python -m rag_lab.cli search --index artifacts/expanded-index \
 
 Beautiful Soup выделяет основной текст HTML. Заголовки становятся деревом внутри страницы, а ссылки между страницами связывают их разделы. По ссылке в цитате открывается заголовок источника, если у него есть HTML-якорь. В публикации Конституции якорей статей нет, поэтому цитата ведёт на страницу публикации. В PostgreSQL разделы часто лежат на отдельных страницах, и связь с главой представлена ссылкой из оглавления.
 
-GUI открывает все готовые снимки в меню **Корпус**. Для запуска отдельного MCP-сервера укажи нужный снимок.
+GUI показывает все семь готовых снимков в меню **Корпус**. Для отдельного процесса MCP укажите нужный индекс. Первый векторный запрос загружает E5, если кэш пуст.
 
 ```sh
 export HF_HOME="$PWD/artifacts/hf"
-export HF_HUB_OFFLINE=1
 corpus=python
-index="artifacts/corpora/$corpus/index"
-.venv/bin/python -m rag_lab.gui --port 0
-```
-
-```sh
-.venv/bin/python -m rag_lab.mcp_server --index "$index" --retrieval hybrid
-```
-
-Для пересборки возьмите локально сохранённые HTML из `artifacts/corpora/<имя>/sources`. Команда подготовки скачивает отсутствующий снимок и сверяет исходные байты. Версионные сайты могут обновить разметку, и тогда проверка хеша обнаружит расхождение. Первый запуск модели на другом компьютере требует убрать `HF_HUB_OFFLINE`.
-
-```sh
 root="artifacts/corpora/$corpus"
-.venv/bin/python scripts/prepare_corpora.py "$corpus"
-.venv/bin/python -m rag_lab.cli prepare --manifest "$root/sources/manifest.json" --out "$root/corpus.json"
-.venv/bin/python -m rag_lab.cli index --prepared "$root/corpus.json" --out "$root/rebuilt-index"
+index="$root/index"
+uv run --locked python -m rag_lab.mcp_server --index "$index" --retrieval hybrid
 ```
+
+Пересборка из нормализованного текста сохранит новый снимок рядом с поставляемым. Используйте переменные из предыдущего блока.
+
+```sh
+uv run --locked python -m rag_lab.cli index --prepared "$index/corpus.json" --out "$root/rebuilt-index"
+```
+
+При желании проверить нормализацию исходного HTML выполните `uv run --locked python scripts/prepare_corpora.py "$corpus"`. Скрипт использует `curl`, загружает страницы в `$root/sources` и проверяет SHA‑256. Страницы Django и Конституции уже изменились на сайтах, поэтому этот шаг может остановиться на несовпадении хеша. Для проверки нормализации нужен архив HTML с соответствующими хешами. Когда он доступен, используйте `uv run --locked python -m rag_lab.cli prepare --manifest "$root/sources/manifest.json" --out "$root/corpus.json"`.
 
 В [eval/corpora](eval/corpora) лежит по одному контрольному вопросу с эталонным разделом и фрагментом ответа. Это примеры формата и проверки сборки. Для сравнения используйте [расширенные наборы по 40 вопросов и отчёт](eval/corpora-40/README.md). Чтобы отделить эффект нарезки и дерева, выполните сравнение с `--mode baseline`, `section_direct` и `structure` на одном и том же файле вопросов внутри каждого корпуса.
 
@@ -114,10 +109,10 @@ root="artifacts/corpora/$corpus"
 .venv/bin/python -m rag_lab.cli search --retrieval dense --query 'decrease-key d_v'
 ```
 
-`--mode` по-прежнему выбирает нарезку и агрегацию A/B/C. В режиме A совпавший текст может лежать в соседнем разделе внутри окна, а цитата формируется из раздела-владельца окна. Чтобы использовать смешанный учебный корпус с PDF, передай `--index artifacts/study-index`. В режиме `full-text` используется готовый снимок, а модель E5 при запросе не загружается.
+`--mode` по-прежнему выбирает нарезку и агрегацию A/B/C. В режиме A совпавший текст может лежать в соседнем разделе внутри окна, а цитата формируется из раздела-владельца окна. В режиме `full-text` для поиска достаточно готового снимка.
 
 ```sh
-.venv/bin/python -m rag_lab.mcp_server --index artifacts/study-index --retrieval full-text
+uv run --locked python -m rag_lab.mcp_server --index artifacts/index --retrieval full-text
 ```
 
 MCP-сервер выбирает метод и роль при запуске. Для гибрида передай `--retrieval hybrid`. Инструмент `search_sections` получает вопрос и лимит, а полнотекстовая таблица строится из представления, доступного роли.
@@ -125,8 +120,8 @@ MCP-сервер выбирает метод и роль при запуске. 
 Команда сравнивает все три режима на 30 вопросах из `eval/test.jsonl` по Hit@5 и MRR@10. Развёрнутый JSON содержит ранги и топ-10 разделов каждого вопроса.
 
 ```sh
-HF_HOME="$PWD/artifacts/hf" HF_HUB_OFFLINE=1 .venv/bin/python -m rag_lab.cli compare-retrieval \
-  --index artifacts/study-index --dataset eval/test.jsonl --mode structure
+HF_HOME="$PWD/artifacts/hf" uv run --locked python -m rag_lab.cli compare-retrieval \
+  --index artifacts/index --dataset eval/test.jsonl --mode structure
 ```
 
 ## Cross-encoder и метрики двух этапов
@@ -134,14 +129,16 @@ HF_HOME="$PWD/artifacts/hf" HF_HUB_OFFLINE=1 .venv/bin/python -m rag_lab.cli com
 Флаг `--rerank` включает [многоязычный cross-encoder](rag_lab/reranker.py). Первичный поиск отбирает до 100 доступных разделов. Модель отдельно оценивает каждую пару «запрос — заголовок и найденные фрагменты раздела» и переставляет кандидатов. В выдаче `score` содержит балл cross-encoder, а `retrieval_score` сохраняет первичный балл.
 
 ```sh
-.venv/bin/python -m rag_lab.mcp_server --index artifacts/study-index --retrieval hybrid --rerank
+HF_HOME="$PWD/artifacts/hf" uv run --locked python -m rag_lab.mcp_server \
+  --index artifacts/index --retrieval hybrid --rerank
 ```
 
-[Сравнение](rag_lab/evaluation.py) считает Recall@100 до реранжирования и nDCG@10 до и после. В наборе L6 на вопрос задан один эталонный `section_id`. Recall@100 показывает, какая доля эталонов появилась среди кандидатов. Для nDCG@10 эталон на месте `r` даёт `1/log₂(r+1)`, если `r ≤ 10`, иначе ноль. Отчёт сохраняет список кандидатов и финальный топ-10 каждого запроса.
+[Сравнение](rag_lab/evaluation.py) считает Recall@100 до реранжирования и nDCG@10 до и после. В наборе L6 на вопрос задан один эталонный `section_id`. Recall@100 показывает, какая доля эталонов появилась среди кандидатов. Для nDCG@10 эталон на месте `r` даёт `1/log₂(r+1)`, если `r ≤ 10`, иначе ноль. Отчёт сохраняет список кандидатов и финальный топ-10 каждого запроса. Для первого прогона нужны веса E5 и закреплённого cross-encoder. Если кэш пуст, команда загрузит их.
 
 ```sh
-HF_HOME="$PWD/artifacts/hf" HF_HUB_OFFLINE=1 .venv/bin/python -m rag_lab.cli compare-reranking \
-  --index artifacts/study-index --dataset eval/test.jsonl --mode structure
+HF_HOME="$PWD/artifacts/hf" uv run --locked python -m rag_lab.cli compare-reranking \
+  --index artifacts/index --dataset eval/test.jsonl --mode structure \
+  --out results/l6-reranking.json
 ```
 
 ## Локальный GUI
@@ -166,7 +163,7 @@ uv run --locked python -m rag_lab.gui
 
 ## Сквозная оценка ответов
 
-[Оценщик](rag_lab/answer_eval.py) запускает тот же ответ через Codex и MCP, что используется в GUI: учебный индекс, обычная роль, структура разделов, top-5 и дополнительный контекст. В базовом прогоне используется dense. Набор содержит [шесть отвечаемых вопросов](eval/answerable.jsonl) и [шесть вопросов без ответа для обычной роли](eval/unanswerable.jsonl).
+[Оценщик](rag_lab/answer_eval.py) запускает тот же ответ через Codex и MCP, что используется в GUI: учебный индекс, обычная роль, структура разделов, top-5 и дополнительный контекст. В базовом прогоне используется dense. Набор содержит [шесть отвечаемых вопросов](eval/answerable.jsonl) и [шесть вопросов без ответа для обычной роли](eval/unanswerable.jsonl). Для этого отдельного опыта нужен учебный снимок `artifacts/study-index` с исходными лекциями и задачами, а также авторизованный Codex CLI с доступом к моделям ответа и оценки.
 
 - **Правильность** считается по всем отвечаемым вопросам. Отдельный вызов Codex сверяет ответ с заранее размеченными фактами.
 - **Поддержка цитатой** считается по фактическим утверждениям в ответах. Судья видит только процитированные выдержки и выбирает короткое подтверждение. Код сверяет, что указанная ссылка была в цитатах ответа, а выдержка действительно встречается в полученном MCP-тексте.
@@ -192,19 +189,20 @@ uv run --locked python -m rag_lab.gui
 
 Навигация ограничена заголовками в `rst.documents`. Первый поисковый ответ сохраняет поля `hits` и `additional_evidence` для сверки с обычным обходом. В дополнительных фрагментах могут встречаться ссылки за пределы стартового набора. История MCP-ответов остаётся в ходе Codex, а сервер разрешает выбирать цитаты через `read_section` только из текущего окна.
 
-Для парного пилота используются один снимок, одинаковые настройки и [четыре заранее размеченных вопроса](eval/document_route.jsonl). Настройки моделей и трассы сохраняются в отчёте. Сначала выполни поиск нового вопроса из [корневого README](../README.md), чтобы заполнить кэш локального E5. Команда ниже использует встроенный CLI Codex 0.179.0 на macOS. Если нужные модели уже доступны в твоём CLI, используй его из `PATH`.
+Для парного пилота используются один снимок, одинаковые настройки и [четыре заранее размеченных вопроса](eval/document_route.jsonl). Сначала выполните поиск нового вопроса из [корневого README](../README.md), чтобы заполнить кэш `artifacts/hf`. Для живого повтора войдите в Codex CLI и проверьте доступ к `gpt-6.2-sol` и `gpt-6.3-astra`. На macOS можно добавить встроенный CLI приложения ChatGPT в `PATH`, как в примере. Для каждого нового опыта задайте свободный `--out`. Сохранённые ответы и оценки доступны в [архиве](results/document-route-vs-rst-vs-hybrid-sol-light-astra-max), при живом повторе они могут отличаться.
 
 ```sh
 export PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin:$PATH"
 HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route \
   --model gpt-6.2-sol --answer-effort low --judge-model gpt-6.3-astra --judge-effort max \
-  --out results/document-route-sol-light-astra-max-desktop-cli
+  --out results/document-route-replay
 ```
 
 Для сравнения обхода и RST используется тот же набор, бюджет восемь вызовов на ход и те же модели. Отчёт проверяет совпадение первой выдачи и отдельно считает долю отвечаемых вопросов, для которых стартовые документы содержат все эталонные фрагменты.
 
 ```sh
-HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route --compare-rst
+HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route --compare-rst \
+  --out results/document-route-rst-replay
 ```
 
 **Гибридный RST** может добавить новый документ по предложенной ссылке из индекса. Когда в открытых фрагментах недостаёт факта, Codex сначала проверяет подходящие заголовки уже добавленных документов. Если нужна другая статья, `follow_link` требует ID предложенной ссылки и короткое описание недостающего факта. Переход открывает заголовок по ссылке или выбранный заголовок из её предварительного списка. Остальные окна сохраняются. В GUI дерево нового документа впервые появляется на шаге перехода.
@@ -214,20 +212,22 @@ HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route --compare
 Команда сравнивает обычный обход, чистый и гибридный RST на четырёх одинаковых вопросах. Полное покрытие считаем по заранее размеченным фрагментам, правильность ответа оценивает Astra Max. Для RST и гибрида в итоговые доказательства попадают фрагменты, выбранные через `read_section`.
 
 ```sh
-export PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin:$PATH"
-HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route --compare-hybrid-rst --jobs 3
+HF_HUB_OFFLINE=1 .venv/bin/python -B -m scripts.compare_document_route --compare-hybrid-rst --jobs 3 \
+  --out results/document-route-hybrid-replay
 ```
 
 ## Межъязыковой эксперимент
 
 [Языковые запросы](eval/language_queries.jsonl) задают нужный источник и, когда это часть вопроса, язык доказательства. [Сопоставленные отрывки](eval/language_passages.jsonl) взяты из статей о Дейкстре, куче и приоритетной очереди на одной ревизии javascript-algorithms. У каждого отрывка указан исходник. [Лицензия MIT](https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/LICENSE)
 
-В `results/languages/` есть отчёт, график парных различий и тепловая карта по языкам вопроса и источника. Перевод оказался ближе одноязычного отвлекающего фрагмента в 40 из 72 сравнений, медиана разницы +0,0062. На девяти вопросах смешанный поиск дал 5 попаданий в первую пятёрку, фильтр языка вопроса — 3. При явно запрошенном языке источника фильтр этого языка дал 2/3 против 0/3 в общей выдаче. Это небольшой пилот на выбранных вопросах, отрывках и языках.
+Команда `cli languages` из раздела «Воспроизведение» сохраняет в `results/languages/` отчёт, график парных различий и тепловую карту по языкам вопроса и источника. Перевод оказался ближе одноязычного отвлекающего фрагмента в 40 из 72 сравнений, медиана разницы +0,0062. На девяти вопросах смешанный поиск дал 5 попаданий в первую пятёрку, фильтр языка вопроса — 3. При явно запрошенном языке источника фильтр этого языка дал 2/3 против 0/3 в общей выдаче. Это небольшой пилот на выбранных вопросах, отрывках и языках.
 
 ## Проверка MCP
 
+Сначала выполните прямой векторный поиск, чтобы наполнить кэш E5 в `artifacts/hf`. Затем проверьте обмен по stdio.
+
 ```sh
-HF_HUB_OFFLINE=1 uv run --locked python -m rag_lab.mcp_check --demo
+uv run --locked python -m rag_lab.mcp_check
 ```
 
 Проверка протокола поднимает локальный сервер, получает схему через `tools/list` и сверяет `tools/call` с прямым поиском. Флаг `--demo` использует авторизованный локальный `codex exec` с разовой конфигурацией. В `results/mcp/` сохраняются результаты проверки и ход фактического вызова. В демонстрации использован `gpt-6-sol`. Предварительная проверка показала неполное покрытие источников в кейсе Дейкстры, поэтому по плану использован резервный вопрос Yosupo. Проверяйте событие вызова, текст результата и точный URL из ответа.
@@ -237,7 +237,8 @@ HF_HUB_OFFLINE=1 uv run --locked python -m rag_lab.mcp_check --demo
 `--extra-context` добавляет к выдаче короткие пояснения перед первым найденным блоком кода и один блок с реальной входящей ссылкой. У дополнений свои исходные координаты, а порядок `hits` остаётся тем же. Флаг задаётся при запуске. Инструмент MCP по-прежнему принимает `query` и `k`.
 
 ```sh
-HF_HUB_OFFLINE=1 uv run --locked python -m rag_lab.mcp_check --extra-context --demo --output results/defense-mcp
+uv run --locked python -m rag_lab.mcp_check --extra-context --demo \
+  --model gpt-6.2-sol --output results/defense-mcp
 ```
 
 Эта команда требует успешного кейса разреженной Дейкстры. Используйте [сценарий защиты](DEFENSE.md) для перехода от результатов L6 к живому вызову и локальному комплекту сдачи.
