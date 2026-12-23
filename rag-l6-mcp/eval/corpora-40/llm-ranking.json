@@ -1,0 +1,3890 @@
+{
+  "config": {
+    "corpora": {
+      "competitive-programming": {
+        "snapshot_id": "7c55e50ef941df4ab149fe33ef5fad6d90ecf493d98c061ac4689f56607e6cd9",
+        "dataset_sha256": "ea85ddcdc2dd6c4e2f597dae9ae2a1d5565fe46ce68a51980d1f6f8151299684",
+        "ids": [
+          "cp-extra-32",
+          "cp-extra-37",
+          "cp-extra-39"
+        ]
+      },
+      "postgresql": {
+        "snapshot_id": "778a5b081f9ba8c4d8049544c3e4837dad9d67895839835d621530e7275f10be",
+        "dataset_sha256": "301b6a2bc0da29fcaa660cee635daecd54d8735043897f8c39dd907584b29806",
+        "ids": [
+          "postgresql-40-15",
+          "postgresql-40-28",
+          "postgresql-40-32"
+        ]
+      },
+      "python": {
+        "snapshot_id": "98c047c3ad8a75782858442a3a95bd9a21575401ea06876c8a08f13e807ea73b",
+        "dataset_sha256": "34f65068635de488d3c13f48849e04b0479c68530ce6774e879211b791c4ad3c",
+        "ids": [
+          "python-002",
+          "python-016",
+          "python-033"
+        ]
+      },
+      "pro-git": {
+        "snapshot_id": "710a0bde43929f245710bd4c3e8aa5d21d5e8b3447b138dcbf0933e36f023652",
+        "dataset_sha256": "b13cc8467ad3418be1ce41494525555aab2e9f75f86cc02a85ab5c991f0bf7b2",
+        "ids": [
+          "pro-git-40-15",
+          "pro-git-40-31",
+          "pro-git-40-40"
+        ]
+      },
+      "constitution": {
+        "snapshot_id": "db071ca2440fa657d27562076677b5e14829724c4f2da0651c2e6d76d8957247",
+        "dataset_sha256": "8dc41cfb65aa022c7fb3a542e387979dc28a465c74f0dbb16881490f750c1146",
+        "ids": [
+          "constitution-40-30",
+          "constitution-40-16",
+          "constitution-40-35"
+        ]
+      },
+      "django": {
+        "snapshot_id": "65f413caa82b3bff856d8227b2865e0f1eedf900d62eacad2a27be3a40ce16aa",
+        "dataset_sha256": "8830a24afff7080b90c64c298742831d4f60ba255f525c265c9d46b0d4dfa466",
+        "ids": [
+          "django-40-02",
+          "django-40-18",
+          "django-40-34"
+        ]
+      }
+    },
+    "version": "codex-cli 0.179.0",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "mode": "structure",
+    "retrieval": "dense",
+    "k": 10,
+    "extra_context": true,
+    "tool_budgets": {
+      "single": 1,
+      "route": 8,
+      "rst": 8,
+      "hybrid_rst": 8
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "section_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "section_ids"
+      ],
+      "additionalProperties": false
+    },
+    "selection": "ascending SHA256(question_id) within each predetermined type quota"
+  },
+  "complete": true,
+  "processed": 72,
+  "planned": 72,
+  "overall": {
+    "dense": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.6666666666666666,
+      "mrr_at_10": 0.4231481481481481,
+      "median_elapsed_ms": null,
+      "median_tool_calls": null
+    },
+    "full-text": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.8888888888888888,
+      "mrr_at_10": 0.6944444444444444,
+      "median_elapsed_ms": null,
+      "median_tool_calls": null
+    },
+    "hybrid": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.8333333333333334,
+      "mrr_at_10": 0.5249999999999999,
+      "median_elapsed_ms": null,
+      "median_tool_calls": null
+    },
+    "single": {
+      "n": 18,
+      "planned": 18,
+      "errors": 1,
+      "hit_at_5": 0.7777777777777778,
+      "mrr_at_10": 0.7222222222222222,
+      "median_elapsed_ms": 12727.5,
+      "median_tool_calls": 1.0
+    },
+    "route": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.8888888888888888,
+      "mrr_at_10": 0.7962962962962963,
+      "median_elapsed_ms": 22248.0,
+      "median_tool_calls": 4.0
+    },
+    "rst": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.8888888888888888,
+      "mrr_at_10": 0.7962962962962963,
+      "median_elapsed_ms": 21638.5,
+      "median_tool_calls": 3.0
+    },
+    "hybrid_rst": {
+      "n": 18,
+      "planned": 18,
+      "errors": 0,
+      "hit_at_5": 0.8888888888888888,
+      "mrr_at_10": 0.7962962962962963,
+      "median_elapsed_ms": 22157.5,
+      "median_tool_calls": 3.0
+    }
+  },
+  "by_type": {
+    "local": {
+      "dense": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 0.7142857142857143,
+        "mrr_at_10": 0.49047619047619045,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8571428571428571,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.6238095238095237,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 0.8571428571428571,
+        "mrr_at_10": 0.8571428571428571,
+        "median_elapsed_ms": 11706,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 0.8571428571428571,
+        "mrr_at_10": 0.8571428571428571,
+        "median_elapsed_ms": 20752,
+        "median_tool_calls": 3
+      },
+      "rst": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 0.8571428571428571,
+        "mrr_at_10": 0.8571428571428571,
+        "median_elapsed_ms": 20939,
+        "median_tool_calls": 3
+      },
+      "hybrid_rst": {
+        "n": 7,
+        "planned": 7,
+        "errors": 0,
+        "hit_at_5": 0.8571428571428571,
+        "mrr_at_10": 0.8571428571428571,
+        "median_elapsed_ms": 22232,
+        "median_tool_calls": 3
+      }
+    },
+    "hierarchical": {
+      "dense": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.5,
+        "mrr_at_10": 0.3611111111111111,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.8333333333333334,
+        "mrr_at_10": 0.75,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.4583333333333333,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 6,
+        "planned": 6,
+        "errors": 1,
+        "hit_at_5": 0.5,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": 13553.0,
+        "median_tool_calls": 1.0
+      },
+      "route": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.8333333333333334,
+        "mrr_at_10": 0.5555555555555556,
+        "median_elapsed_ms": 22832.5,
+        "median_tool_calls": 4.0
+      },
+      "rst": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.8333333333333334,
+        "mrr_at_10": 0.5555555555555556,
+        "median_elapsed_ms": 24044.0,
+        "median_tool_calls": 4.0
+      },
+      "hybrid_rst": {
+        "n": 6,
+        "planned": 6,
+        "errors": 0,
+        "hit_at_5": 0.8333333333333334,
+        "mrr_at_10": 0.5555555555555556,
+        "median_elapsed_ms": 24158.5,
+        "median_tool_calls": 3.5
+      }
+    },
+    "cross-reference": {
+      "dense": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 0.8,
+        "mrr_at_10": 0.4033333333333333,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 0.8,
+        "mrr_at_10": 0.4,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 0.8,
+        "mrr_at_10": 0.4666666666666667,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 12552,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 24529,
+        "median_tool_calls": 4
+      },
+      "rst": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 17659,
+        "median_tool_calls": 2
+      },
+      "hybrid_rst": {
+        "n": 5,
+        "planned": 5,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 21394,
+        "median_tool_calls": 3
+      }
+    }
+  },
+  "by_corpus": {
+    "competitive-programming": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.7000000000000001,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 1,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": 13648,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 30119,
+        "median_tool_calls": 6
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 24540,
+        "median_tool_calls": 4
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 23644,
+        "median_tool_calls": 4
+      }
+    },
+    "postgresql": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 11545,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 20752,
+        "median_tool_calls": 3
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 16863,
+        "median_tool_calls": 2
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 19233,
+        "median_tool_calls": 3
+      }
+    },
+    "python": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.3333333333333333,
+        "mrr_at_10": 0.1111111111111111,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.27777777777777773,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.3333333333333333,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": 12552,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.3333333333333333,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": 30095,
+        "median_tool_calls": 7
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.3333333333333333,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": 26309,
+        "median_tool_calls": 5
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.3333333333333333,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": 26964,
+        "median_tool_calls": 5
+      }
+    },
+    "pro-git": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.25,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.3611111111111111,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 13058,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 23007,
+        "median_tool_calls": 4
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 20939,
+        "median_tool_calls": 3
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.8333333333333334,
+        "median_elapsed_ms": 23379,
+        "median_tool_calls": 3
+      }
+    },
+    "constitution": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.3333333333333333,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.5,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": 12939,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 21186,
+        "median_tool_calls": 3
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 15852,
+        "median_tool_calls": 1
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 18661,
+        "median_tool_calls": 2
+      }
+    },
+    "django": {
+      "dense": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 0.6666666666666666,
+        "mrr_at_10": 0.3111111111111111,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "full-text": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.6666666666666666,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "hybrid": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.5111111111111111,
+        "median_elapsed_ms": null,
+        "median_tool_calls": null
+      },
+      "single": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "median_elapsed_ms": 12903,
+        "median_tool_calls": 1
+      },
+      "route": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.7777777777777778,
+        "median_elapsed_ms": 25375,
+        "median_tool_calls": 5
+      },
+      "rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.7777777777777778,
+        "median_elapsed_ms": 22066,
+        "median_tool_calls": 4
+      },
+      "hybrid_rst": {
+        "n": 3,
+        "planned": 3,
+        "errors": 0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 0.7777777777777778,
+        "median_elapsed_ms": 22232,
+        "median_tool_calls": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "corpus": "competitive-programming",
+      "question_id": "cp-extra-32",
+      "query": "Library Checker の Unionfind の日本語問題文では、辺の追加と連結性の判定にそれぞれどのクエリ種別を使いますか？",
+      "kind": "local",
+      "target": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+      "snapshot_id": "7c55e50ef941df4ab149fe33ef5fad6d90ecf493d98c061ac4689f56607e6cd9",
+      "offline": {
+        "dense": [
+          "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#constraints@ja",
+          "library-checker:core/library-checker/data_structure/unionfind/task.md#input",
+          "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#implementation_1",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#output@ja",
+          "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#solution-focus-problem",
+          "cp-algorithms:core/cp-algorithms/src/data_structures/disjoint_set_union.md#support-distances-up-to-representative"
+        ],
+        "full-text": [
+          "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#output@ja",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#ダイクストラ法",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#statement@ja",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#使い方",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output@ja",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#概要",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#constraints@ja"
+        ],
+        "hybrid": [
+          "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#ダイクストラ法",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#statement@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output@ja",
+          "library-checker:core/library-checker/graph/shortest_path/task.md#output@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#constraints@ja",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#statement@ja",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#使い方",
+          "nyaan-library:core/nyaan-library/docs/shortest-path/dijkstra.md#概要",
+          "library-checker:core/library-checker/data_structure/unionfind/task.md#input"
+        ]
+      }
+    },
+    {
+      "corpus": "competitive-programming",
+      "question_id": "cp-extra-37",
+      "query": "Which CP-Algorithms article explains why the binary-weight queue only needs two distinct distances and how to extend the same idea to a larger upper bound on integer weights?",
+      "kind": "hierarchical",
+      "target": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+      "snapshot_id": "7c55e50ef941df4ab149fe33ef5fad6d90ecf493d98c061ac4689f56607e6cd9",
+      "offline": {
+        "dense": [
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+          "usaco-guide:core/usaco-guide/content/4_Gold/Shortest_Paths.mdx#implementation_1",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm",
+          "cp-algorithms:core/cp-algorithms/src/data_structures/disjoint_set_union.md#storing-the-dsu-explicitly-in-a-set-list-applications-of-this-idea-when-merging-various-data-structures",
+          "cp-algorithms:core/cp-algorithms/src/data_structures/disjoint_set_union.md#linking-by-index-coin-flip-linking",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#algorithm",
+          "usaco-guide:core/usaco-guide/content/4_Gold/Shortest_Paths.mdx#implementation",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#implementation"
+        ],
+        "full-text": [
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+          "cp-algorithms:core/cp-algorithms/src/data_structures/disjoint_set_union.md#storing-the-dsu-explicitly-in-a-set-list-applications-of-this-idea-when-merging-various-data-structures",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#getting-rid-of-pairs",
+          "cp-algorithms:core/cp-algorithms/src/data_structures/disjoint_set_union.md#union-by-size-rank",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+          "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#breadth-first-search",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#algorithm",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra.md#restoring-shortest-paths",
+          "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#applications-of-bfs"
+        ],
+        "hybrid": [
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#implementation",
+          "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#breadth-first-search",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm",
+          "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+          "usaco-guide:core/usaco-guide/content/4_Gold/Shortest_Paths.mdx#implementation_1",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#algorithm",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#getting-rid-of-pairs",
+          "cp-algorithms:core/cp-algorithms/src/graph/breadth-first-search.md#applications-of-bfs",
+          "cp-algorithms:core/cp-algorithms/src/graph/dijkstra_sparse.md#priority_queue"
+        ]
+      }
+    },
+    {
+      "corpus": "competitive-programming",
+      "question_id": "cp-extra-39",
+      "query": "Вводная часть реализации Краскала с СНМ отправляет к основной статье. Что там говорится о единственности минимального остова, когда все веса рёбер различны?",
+      "kind": "cross-reference",
+      "target": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree",
+      "snapshot_id": "7c55e50ef941df4ab149fe33ef5fad6d90ecf493d98c061ac4689f56607e6cd9",
+      "offline": {
+        "dense": [
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#кратчайшие-пути-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#система-непересекающихся-множеств-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#неотрицательные-веса",
+          "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#proof-of-correctness",
+          "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#наивное-хранение-и-списки",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output@en",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#лес-деревьев",
+          "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree"
+        ],
+        "full-text": [
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#кратчайшие-пути-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#неотрицательные-веса",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#система-непересекающихся-множеств-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#лес-деревьев",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#наивное-хранение-и-списки",
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#отрицательные-рёбра"
+        ],
+        "hybrid": [
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#кратчайшие-пути-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#система-непересекающихся-множеств-по-материалам-викиконспектов-итмо",
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#неотрицательные-веса",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#наивное-хранение-и-списки",
+          "itmo-wiki-study-notes:core/study-notes/itmo-union-find.ru.md#лес-деревьев",
+          "itmo-wiki-study-notes:core/study-notes/itmo-shortest-paths.ru.md#отрицательные-рёбра",
+          "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#proof-of-correctness",
+          "usaco-guide:core/usaco-guide/content/4_Gold/MST.mdx#kruskals",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output",
+          "library-checker:core/library-checker/graph/minimum_spanning_tree/task.md#output@en"
+        ]
+      }
+    },
+    {
+      "corpus": "postgresql",
+      "question_id": "postgresql-40-15",
+      "query": "Why does putting max(temp_lo) directly in WHERE fail when finding the city with the highest low temperature, and how does the tutorial rewrite it?",
+      "kind": "local",
+      "target": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+      "snapshot_id": "778a5b081f9ba8c4d8049544c3e4837dad9d67895839835d621530e7275f10be",
+      "offline": {
+        "dense": [
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-fk.html#TUTORIAL-FK",
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-transactions.html#note",
+          "postgresql:core/tutorial-views.html#TUTORIAL-VIEWS",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW"
+        ],
+        "full-text": [
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-sql-intro.html#TUTORIAL-SQL-INTRO",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-advanced-intro.html#TUTORIAL-ADVANCED-INTRO",
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-fk.html#TUTORIAL-FK"
+        ],
+        "hybrid": [
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-fk.html#TUTORIAL-FK",
+          "postgresql:core/tutorial-sql-intro.html#TUTORIAL-SQL-INTRO",
+          "postgresql:core/tutorial-advanced-intro.html#TUTORIAL-ADVANCED-INTRO"
+        ]
+      }
+    },
+    {
+      "corpus": "postgresql",
+      "question_id": "postgresql-40-28",
+      "query": "In a transfer transaction, how do ROLLBACK and ROLLBACK TO a savepoint differ in which earlier updates can still be committed?",
+      "kind": "hierarchical",
+      "target": "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+      "snapshot_id": "778a5b081f9ba8c4d8049544c3e4837dad9d67895839835d621530e7275f10be",
+      "offline": {
+        "dense": [
+          "postgresql:core/tutorial-transactions.html#note",
+          "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-advanced.html#TUTORIAL-ADVANCED",
+          "postgresql:core/tutorial-fk.html#TUTORIAL-FK",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-delete.html#TUTORIAL-DELETE"
+        ],
+        "full-text": [
+          "postgresql:core/tutorial-transactions.html#note",
+          "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-sql.html#TUTORIAL-SQL",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-sql-intro.html#TUTORIAL-SQL-INTRO",
+          "postgresql:core/tutorial-advanced-intro.html#TUTORIAL-ADVANCED-INTRO"
+        ],
+        "hybrid": [
+          "postgresql:core/tutorial-transactions.html#note",
+          "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+          "postgresql:core/tutorial-update.html#TUTORIAL-UPDATE",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-fk.html#TUTORIAL-FK",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-sql.html#TUTORIAL-SQL",
+          "postgresql:core/tutorial-delete.html#TUTORIAL-DELETE"
+        ]
+      }
+    },
+    {
+      "corpus": "postgresql",
+      "question_id": "postgresql-40-32",
+      "query": "The SQL Language contents point to Populating a Table With Rows. What bulk-loading alternative does that lesson give for a large flat-text file, and why is it faster?",
+      "kind": "cross-reference",
+      "target": "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+      "snapshot_id": "778a5b081f9ba8c4d8049544c3e4837dad9d67895839835d621530e7275f10be",
+      "offline": {
+        "dense": [
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-inheritance.html#TUTORIAL-INHERITANCE",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-sql.html#TUTORIAL-SQL",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-views.html#TUTORIAL-VIEWS",
+          "postgresql:core/tutorial-transactions.html#note"
+        ],
+        "full-text": [
+          "postgresql:core/tutorial-sql.html#TUTORIAL-SQL",
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-sql-intro.html#TUTORIAL-SQL-INTRO",
+          "postgresql:core/tutorial-advanced-intro.html#TUTORIAL-ADVANCED-INTRO",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-advanced.html#TUTORIAL-ADVANCED",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+        ],
+        "hybrid": [
+          "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+          "postgresql:core/tutorial-sql.html#TUTORIAL-SQL",
+          "postgresql:core/tutorial-agg.html#TUTORIAL-AGG",
+          "postgresql:core/tutorial-table.html#TUTORIAL-TABLE",
+          "postgresql:core/tutorial-window.html#TUTORIAL-WINDOW",
+          "postgresql:core/tutorial-select.html#TUTORIAL-SELECT",
+          "postgresql:core/tutorial-join.html#TUTORIAL-JOIN",
+          "postgresql:core/tutorial-inheritance.html#TUTORIAL-INHERITANCE",
+          "postgresql:core/tutorial-sql-intro.html#TUTORIAL-SQL-INTRO",
+          "postgresql:core/tutorial-advanced-intro.html#TUTORIAL-ADVANCED-INTRO"
+        ]
+      }
+    },
+    {
+      "corpus": "python",
+      "question_id": "python-002",
+      "query": "I bound two names to the same list. How do I create a shallow copy so that replacing a top-level item through the new name leaves the original alone?",
+      "kind": "local",
+      "target": "python-docs:core/introduction.html#lists",
+      "snapshot_id": "98c047c3ad8a75782858442a3a95bd9a21575401ea06876c8a08f13e807ea73b",
+      "offline": {
+        "dense": [
+          "python-docs:core/modules.html#modules",
+          "python-docs:core/classes.html#private-variables",
+          "python-docs:core/controlflow.html#for-statements",
+          "python-docs:core/datastructures.html#tuples-and-sequences",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/controlflow.html#default-argument-values",
+          "python-docs:core/stdlib2.html#working-with-binary-data-record-layouts",
+          "python-docs:core/modules.html#more-on-modules",
+          "python-docs:core/inputoutput.html#the-string-format-method",
+          "python-docs:core/venv.html#managing-packages-with-pip"
+        ],
+        "full-text": [
+          "python-docs:core/introduction.html#lists",
+          "python-docs:core/classes.html#private-variables",
+          "python-docs:core/classes.html#python-scopes-and-namespaces",
+          "python-docs:core/datastructures.html#more-on-lists",
+          "python-docs:core/classes.html#class-objects",
+          "python-docs:core/datastructures.html#looping-techniques",
+          "python-docs:core/classes.html#class-definition-syntax",
+          "python-docs:core/controlflow.html#for-statements",
+          "python-docs:core/datastructures.html#list-comprehensions",
+          "python-docs:core/stdlib2.html#working-with-binary-data-record-layouts"
+        ],
+        "hybrid": [
+          "python-docs:core/classes.html#private-variables",
+          "python-docs:core/controlflow.html#for-statements",
+          "python-docs:core/introduction.html#lists",
+          "python-docs:core/classes.html#python-scopes-and-namespaces",
+          "python-docs:core/modules.html#modules",
+          "python-docs:core/datastructures.html#more-on-lists",
+          "python-docs:core/classes.html#class-definition-syntax",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/classes.html#class-objects",
+          "python-docs:core/datastructures.html#tuples-and-sequences"
+        ]
+      }
+    },
+    {
+      "corpus": "python",
+      "question_id": "python-016",
+      "query": "I want to scan integer candidates from 0 up to but excluding a limit and run a fallback only if the scan finds no match and never breaks. How do range() and a for loop's else block work together?",
+      "kind": "hierarchical",
+      "target": "python-docs:core/controlflow.html#more-control-flow-tools",
+      "snapshot_id": "98c047c3ad8a75782858442a3a95bd9a21575401ea06876c8a08f13e807ea73b",
+      "offline": {
+        "dense": [
+          "python-docs:core/introduction.html#using-python-as-a-calculator",
+          "python-docs:core/controlflow.html#else-clauses-on-loops",
+          "python-docs:core/controlflow.html#default-argument-values",
+          "python-docs:core/controlflow.html#the-range-function",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/stdlib2.html#working-with-binary-data-record-layouts",
+          "python-docs:core/controlflow.html#break-and-continue-statements",
+          "python-docs:core/classes.html#iterators",
+          "python-docs:core/introduction.html#first-steps-towards-programming",
+          "python-docs:core/controlflow.html#keyword-arguments"
+        ],
+        "full-text": [
+          "python-docs:core/controlflow.html#more-control-flow-tools",
+          "python-docs:core/controlflow.html#else-clauses-on-loops",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/controlflow.html#if-statements",
+          "python-docs:core/stdlib2.html#tools-for-working-with-lists",
+          "python-docs:core/controlflow.html#the-range-function",
+          "python-docs:core/inputoutput.html#fancier-output-formatting",
+          "python-docs:core/controlflow.html#break-and-continue-statements",
+          "python-docs:core/introduction.html#text",
+          "python-docs:core/errors.html#handling-exceptions"
+        ],
+        "hybrid": [
+          "python-docs:core/controlflow.html#else-clauses-on-loops",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/controlflow.html#break-and-continue-statements",
+          "python-docs:core/controlflow.html#the-range-function",
+          "python-docs:core/errors.html#handling-exceptions",
+          "python-docs:core/introduction.html#text",
+          "python-docs:core/controlflow.html#keyword-arguments",
+          "python-docs:core/introduction.html#first-steps-towards-programming",
+          "python-docs:core/controlflow.html#default-argument-values",
+          "python-docs:core/classes.html#iterators"
+        ]
+      }
+    },
+    {
+      "corpus": "python",
+      "question_id": "python-033",
+      "query": "The section on arbitrary argument lists says extra positional arguments arrive as a tuple and links to the tuple guide. In that guide, what punctuation makes one value into a one-item tuple, and how do you write the empty case?",
+      "kind": "cross-reference",
+      "target": "python-docs:core/datastructures.html#tuples-and-sequences",
+      "snapshot_id": "98c047c3ad8a75782858442a3a95bd9a21575401ea06876c8a08f13e807ea73b",
+      "offline": {
+        "dense": [
+          "python-docs:core/controlflow.html#more-on-defining-functions",
+          "python-docs:core/inputoutput.html#fancier-output-formatting",
+          "python-docs:core/datastructures.html#tuples-and-sequences",
+          "python-docs:core/controlflow.html#keyword-arguments",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/controlflow.html#arbitrary-argument-lists",
+          "python-docs:core/controlflow.html#recap",
+          "python-docs:core/datastructures.html#dictionaries",
+          "python-docs:core/inputoutput.html#the-string-format-method",
+          "python-docs:core/controlflow.html#unpacking-argument-lists"
+        ],
+        "full-text": [
+          "python-docs:core/controlflow.html#more-on-defining-functions",
+          "python-docs:core/datastructures.html#tuples-and-sequences",
+          "python-docs:core/controlflow.html#arbitrary-argument-lists",
+          "python-docs:core/controlflow.html#unpacking-argument-lists",
+          "python-docs:core/controlflow.html#keyword-arguments",
+          "python-docs:core/datastructures.html#more-on-lists",
+          "python-docs:core/controlflow.html#recap",
+          "python-docs:core/datastructures.html#dictionaries",
+          "python-docs:core/inputoutput.html#reading-and-writing-files",
+          "python-docs:core/controlflow.html#match-statements"
+        ],
+        "hybrid": [
+          "python-docs:core/controlflow.html#more-on-defining-functions",
+          "python-docs:core/datastructures.html#tuples-and-sequences",
+          "python-docs:core/controlflow.html#arbitrary-argument-lists",
+          "python-docs:core/controlflow.html#keyword-arguments",
+          "python-docs:core/controlflow.html#recap",
+          "python-docs:core/controlflow.html#unpacking-argument-lists",
+          "python-docs:core/controlflow.html#match-statements",
+          "python-docs:core/controlflow.html#default-argument-values",
+          "python-docs:core/introduction.html#first-steps-towards-programming",
+          "python-docs:core/controlflow.html#special-parameters"
+        ]
+      }
+    },
+    {
+      "corpus": "pro-git",
+      "question_id": "pro-git-40-15",
+      "query": "What information does a lightweight tag keep, and which tag options should I leave off to create one?",
+      "kind": "local",
+      "target": "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+      "snapshot_id": "710a0bde43929f245710bd4c3e8aa5d21d5e8b3447b138dcbf0933e36f023652",
+      "offline": {
+        "dense": [
+          "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+          "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_listing_your_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_sharing_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_tagging_later",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_limiting_log_output",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_viewing_history",
+          "pro-git:core/Git-Basics-Recording-Changes-to-the-Repository.html#_short_status",
+          "pro-git:core/Git-Basics-Tagging.html#_deleting_tags"
+        ],
+        "full-text": [
+          "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+          "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+          "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+          "pro-git:core/Git-Basics-Tagging.html#_deleting_tags",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_pushing_branches",
+          "pro-git:core/Git-Basics-Tagging.html#_checking_out_tags",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_branching_workflows",
+          "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+        ],
+        "hybrid": [
+          "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+          "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_sharing_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_deleting_tags",
+          "pro-git:core/Git-Basics-Tagging.html#_tagging_later",
+          "pro-git:core/Git-Basics-Tagging.html#_listing_your_tags",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_limiting_log_output",
+          "pro-git:core/Git-Basics-Tagging.html#_annotated_tags",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch"
+        ]
+      }
+    },
+    {
+      "corpus": "pro-git",
+      "question_id": "pro-git-40-31",
+      "query": "At the end of an iteration I want to list branches already merged into my current branch, then rename a remaining topic branch locally and publish its new name as its upstream. Which commands handle those stages?",
+      "kind": "hierarchical",
+      "target": "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+      "snapshot_id": "710a0bde43929f245710bd4c3e8aa5d21d5e8b3447b138dcbf0933e36f023652",
+      "offline": {
+        "dense": [
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_remote_repos",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_remote_branches",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches",
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_inspecting_remote",
+          "pro-git:core/Git-Branching-Branch-Management.html#_changing_master",
+          "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_limiting_log_output",
+          "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+          "pro-git:core/Git-Basics-Tagging.html#_tagging_later"
+        ],
+        "full-text": [
+          "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_remote_branches",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_branching_workflows",
+          "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches",
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_pushing_remotes",
+          "pro-git:core/Git-Basics-Getting-a-Git-Repository.html#_initializing_a_repository_in_an_existing_directory",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_long_running_branches",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase"
+        ],
+        "hybrid": [
+          "pro-git:core/Git-Branching-Remote-Branches.html#_remote_branches",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+          "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches",
+          "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+          "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Branching-Branch-Management.html#_changing_master",
+          "pro-git:core/Git-Basics-Undoing-Things.html#_undoing",
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_adding_remote_repositories",
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_pushing_remotes"
+        ]
+      }
+    },
+    {
+      "corpus": "pro-git",
+      "question_id": "pro-git-40-40",
+      "query": "The recovery recipe recommends rebasing instead of merging and refers to the earlier force-push scenario. In that linked example, what does an ordinary pull include and why do some commits look duplicated in the log?",
+      "kind": "cross-reference",
+      "target": "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+      "snapshot_id": "710a0bde43929f245710bd4c3e8aa5d21d5e8b3447b138dcbf0933e36f023652",
+      "offline": {
+        "dense": [
+          "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+          "pro-git:core/Git-Branching-Rebasing.html#_the_basic_rebase",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_limiting_log_output",
+          "pro-git:core/Git-Basics-Tagging.html#_tagging_later",
+          "pro-git:core/Git-Basics-Working-with-Remotes.html#_fetching_and_pulling",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_vs_merge",
+          "pro-git:core/Git-Basics-Undoing-Things.html#_undoing",
+          "pro-git:core/Git-Branching-Rebasing.html#_more_interesting_rebases"
+        ],
+        "full-text": [
+          "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+          "pro-git:core/Git-Branching-Basic-Branching-and-Merging.html#_basic_merging",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_branching_workflows",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_viewing_history",
+          "pro-git:core/Git-Branching-Rebasing.html#_the_basic_rebase",
+          "pro-git:core/Git-Basics-Recording-Changes-to-the-Repository.html#_git_diff_staged",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Branching-Rebasing.html#_more_interesting_rebases"
+        ],
+        "hybrid": [
+          "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+          "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+          "pro-git:core/Git-Branching-Basic-Branching-and-Merging.html#_basic_branching_and_merging",
+          "pro-git:core/Git-Branching-Rebasing.html#_the_basic_rebase",
+          "pro-git:core/Git-Basics-Viewing-the-Commit-History.html#_limiting_log_output",
+          "pro-git:core/Git-Branching-Rebasing.html#_more_interesting_rebases",
+          "pro-git:core/Git-Branching-Branching-Workflows.html#_topic_branch",
+          "pro-git:core/Git-Basics-Undoing-Things.html#_undoing",
+          "pro-git:core/Git-Basics-Recording-Changes-to-the-Repository.html#_git_diff_staged"
+        ]
+      }
+    },
+    {
+      "corpus": "constitution",
+      "question_id": "constitution-40-30",
+      "query": "Каким актам подчиняются судьи согласно конституционной норме об их независимости?",
+      "kind": "local",
+      "target": "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+      "snapshot_id": "db071ca2440fa657d27562076677b5e14829724c4f2da0651c2e6d76d8957247",
+      "offline": {
+        "dense": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-125",
+          "rossiyskaya-gazeta:core/constitution-2020.html#заключительные-и-переходные-положения",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-121",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-102",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-118",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-128",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-46",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-122"
+        ],
+        "full-text": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-17",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-121",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-83",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-104",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-128",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-122",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-80",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-117",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-114"
+        ],
+        "hybrid": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-121",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-128",
+          "rossiyskaya-gazeta:core/constitution-2020.html#заключительные-и-переходные-положения",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-122",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-118",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-83",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-102",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-125"
+        ]
+      }
+    },
+    {
+      "corpus": "constitution",
+      "question_id": "constitution-40-16",
+      "query": "Из каких жилищных фондов, по статье о праве на жилище, может предоставляться жильё малоимущим и другим указанным в законе нуждающимся?",
+      "kind": "local",
+      "target": "rossiyskaya-gazeta:core/constitution-2020.html#статья-40",
+      "snapshot_id": "db071ca2440fa657d27562076677b5e14829724c4f2da0651c2e6d76d8957247",
+      "offline": {
+        "dense": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#глава-8-местное-самоуправление",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-40",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-25",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-72",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-77",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-69",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-75",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-132",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-133",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-81"
+        ],
+        "full-text": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-40",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-95",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-25",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-63",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-81",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-101",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-103",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-117",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-62",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-125"
+        ],
+        "hybrid": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-40",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-25",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-63",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-35",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-103",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-72",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-95",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-110",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-81",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-77"
+        ]
+      }
+    },
+    {
+      "corpus": "constitution",
+      "question_id": "constitution-40-35",
+      "query": "В какой главе нужно искать одновременно порядок принесения присяги Президентом и правовую силу его указов и распоряжений?",
+      "kind": "hierarchical",
+      "target": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации",
+      "snapshot_id": "db071ca2440fa657d27562076677b5e14829724c4f2da0651c2e6d76d8957247",
+      "offline": {
+        "dense": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-82",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-115",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-92",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+          "rossiyskaya-gazeta:core/constitution-2020.html#заключительные-и-переходные-положения",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-85",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-113",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-102",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-116",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-107"
+        ],
+        "full-text": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-92",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-115",
+          "rossiyskaya-gazeta:core/constitution-2020.html#заключительные-и-переходные-положения",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-112",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-129",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-137",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-128",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-29",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-49",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-101"
+        ],
+        "hybrid": [
+          "rossiyskaya-gazeta:core/constitution-2020.html#глава-6-правительство-российской-федерации",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-92",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-115",
+          "rossiyskaya-gazeta:core/constitution-2020.html#заключительные-и-переходные-положения",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-128",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-107",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-116",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-129",
+          "rossiyskaya-gazeta:core/constitution-2020.html#статья-113"
+        ]
+      }
+    },
+    {
+      "corpus": "django",
+      "question_id": "django-40-02",
+      "query": "When is the separate database setup step in Django's quick install guide necessary?",
+      "kind": "local",
+      "target": "django:core/install.html#set-up-a-database",
+      "snapshot_id": "65f413caa82b3bff856d8227b2865e0f1eedf900d62eacad2a27be3a40ce16aa",
+      "offline": {
+        "dense": [
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/install.html#quick-install-guide",
+          "django:core/tutorial02.html#database-setup",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/tutorial01.html#the-development-server",
+          "django:core/reusable-apps.html#your-project-and-your-reusable-app",
+          "django:core/tutorial08.html#installing-django-debug-toolbar",
+          "django:core/tutorial02.html#playing-with-the-api",
+          "django:core/install.html#install-django",
+          "django:core/install.html#set-up-a-database"
+        ],
+        "full-text": [
+          "django:core/tutorial08.html#writing-your-first-django-app-part-8",
+          "django:core/install.html#set-up-a-database",
+          "django:core/tutorial08.html#installing-django-debug-toolbar",
+          "django:core/install.html#quick-install-guide",
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/tutorial02.html#database-setup",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/intro.html#getting-started",
+          "django:core/reusable-apps.html#packaging-your-app",
+          "django:core/tutorial05.html#when-testing-more-is-better"
+        ],
+        "hybrid": [
+          "django:core/install.html#quick-install-guide",
+          "django:core/tutorial02.html#database-setup",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/tutorial08.html#installing-django-debug-toolbar",
+          "django:core/install.html#set-up-a-database",
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/reusable-apps.html#packaging-your-app",
+          "django:core/intro.html#getting-started",
+          "django:core/install.html#install-django",
+          "django:core/install.html#install-python"
+        ]
+      }
+    },
+    {
+      "corpus": "django",
+      "question_id": "django-40-18",
+      "query": "After writing the Question and Choice classes, what relationship do they represent and what settings entry tells Django to include the polls models?",
+      "kind": "hierarchical",
+      "target": "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+      "snapshot_id": "65f413caa82b3bff856d8227b2865e0f1eedf900d62eacad2a27be3a40ce16aa",
+      "offline": {
+        "dense": [
+          "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/tutorial02.html#creating-models",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/tutorial07.html#adding-related-objects",
+          "django:core/tutorial02.html#playing-with-the-api",
+          "django:core/reusable-apps.html#packaging-your-app",
+          "django:core/tutorial04.html#amend-views",
+          "django:core/tutorial03.html#use-the-template-system",
+          "django:core/tutorial04.html#write-a-minimal-form"
+        ],
+        "full-text": [
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/tutorial02.html#creating-models",
+          "django:core/tutorial01.html#writing-your-first-django-app-part-1",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/tutorial07.html#adding-related-objects",
+          "django:core/tutorial03.html#overview",
+          "django:core/tutorial05.html#basic-testing-strategies",
+          "django:core/tutorial04.html#write-a-minimal-form",
+          "django:core/tutorial01.html#creating-a-project",
+          "django:core/tutorial01.html#write-your-first-view"
+        ],
+        "hybrid": [
+          "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+          "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+          "django:core/tutorial07.html#writing-your-first-django-app-part-7",
+          "django:core/tutorial02.html#creating-models",
+          "django:core/tutorial02.html#activating-models",
+          "django:core/tutorial07.html#adding-related-objects",
+          "django:core/tutorial04.html#write-a-minimal-form",
+          "django:core/tutorial02.html#playing-with-the-api",
+          "django:core/tutorial03.html#overview",
+          "django:core/tutorial04.html#amend-views"
+        ]
+      }
+    },
+    {
+      "corpus": "django",
+      "question_id": "django-40-34",
+      "query": "The voting form chapter refers back to the earlier URLconf. What argument does the vote route capture from /polls/5/vote/, and what does the converter mean?",
+      "kind": "cross-reference",
+      "target": "django:core/tutorial03.html#writing-more-views",
+      "snapshot_id": "65f413caa82b3bff856d8227b2865e0f1eedf900d62eacad2a27be3a40ce16aa",
+      "offline": {
+        "dense": [
+          "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+          "django:core/tutorial01.html#writing-your-first-django-app-part-1",
+          "django:core/tutorial03.html#writing-more-views",
+          "django:core/tutorial04.html#write-a-minimal-form",
+          "django:core/tutorial04.html#amend-urlconf",
+          "django:core/tutorial03.html#namespacing-url-names",
+          "django:core/tutorial01.html#write-your-first-view",
+          "django:core/tutorial05.html#the-django-test-client",
+          "django:core/tutorial05.html#testing-the-detailview",
+          "django:core/tutorial02.html#activating-models"
+        ],
+        "full-text": [
+          "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+          "django:core/tutorial03.html#writing-more-views",
+          "django:core/tutorial04.html#write-a-minimal-form",
+          "django:core/tutorial03.html#a-shortcut-render",
+          "django:core/tutorial03.html#namespacing-url-names",
+          "django:core/tutorial01.html#write-your-first-view",
+          "django:core/tutorial05.html#what-are-automated-tests",
+          "django:core/tutorial03.html#overview",
+          "django:core/tutorial04.html#amend-urlconf",
+          "django:core/tutorial03.html#use-the-template-system"
+        ],
+        "hybrid": [
+          "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+          "django:core/tutorial05.html#test-a-view",
+          "django:core/tutorial03.html#writing-more-views",
+          "django:core/tutorial04.html#write-a-minimal-form",
+          "django:core/tutorial01.html#write-your-first-view",
+          "django:core/tutorial04.html#amend-urlconf",
+          "django:core/tutorial03.html#namespacing-url-names",
+          "django:core/tutorial03.html#a-shortcut-render",
+          "django:core/overview.html#design-your-urls",
+          "django:core/reusable-apps.html#packaging-your-app"
+        ]
+      }
+    }
+  ],
+  "runs": {
+    "competitive-programming/cp-extra-32/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+        "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#implementation_1",
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#input"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 13648,
+      "steps": []
+    },
+    "competitive-programming/cp-extra-37/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 22658,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Which CP-Algorithms article explains why the binary-weight queue only needs two distinct distances and how to extend the same idea to a larger upper bound on integer weights?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-32/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en",
+        "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#implementation_1"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 23644,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Library Checker の Unionfind の日本語問題文では、辺の追加と連結性の判定にそれぞれどのクエリ種別を使いますか？",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#constraints"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-32/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en",
+        "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#implementation_1",
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#input"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 24540,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Library Checker の Unionfind の日本語問題文では、辺の追加と連結性の判定にそれぞれどのクエリ種別を使いますか？",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#constraints"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-37/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 24662,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Which CP-Algorithms article explains why the binary-weight queue only needs two distinct distances and how to extend the same idea to a larger upper bound on integer weights?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-37/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm",
+        "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 26256,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Which CP-Algorithms article explains why the binary-weight queue only needs two distinct distances and how to extend the same idea to a larger upper bound on integer weights?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#0-1-bfs"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#algorithm"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/01_bfs.md#dials-algorithm"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-32/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja",
+        "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en",
+        "usaco-guide:core/usaco-guide/content/4_Gold/DSU.mdx#implementation_1"
+      ],
+      "tool_calls": 7,
+      "seed_parity": true,
+      "elapsed_ms": 32940,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Library Checker の Unionfind の日本語問題文では、辺の追加と連結性の判定にそれぞれどのクエリ種別を使いますか？",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@ja"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#statement@en"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#document"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#constraints"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "library-checker:core/library-checker/data_structure/unionfind/task.md#sample"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-39/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#proof-of-correctness"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12446,
+      "steps": []
+    },
+    "competitive-programming/cp-extra-37/single": {
+      "status": "error",
+      "ranked_ids": [],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 14638,
+      "error": "Model ranking contains too many, duplicate or unverified section IDs.",
+      "steps": []
+    },
+    "competitive-programming/cp-extra-39/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#minimum-spanning-tree-kruskal-with-disjoint-set-union"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 21394,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Вводная часть реализации Краскала с СНМ отправляет к основной статье. Что там говорится о единственности минимального остова, когда все веса рёбер различны?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree"
+          },
+          "failed": false
+        },
+        {
+          "tool": "follow_link",
+          "arguments": {
+            "link_id": "outgoing:141",
+            "missing_fact": "The DSU implementation introduction's reference to the main Kruskal article"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-39/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#proof-of-correctness"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 23988,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Вводная часть реализации Краскала с СНМ отправляет к основной статье. Что там говорится о единственности минимального остова, когда все веса рёбер различны?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-15/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 11545,
+      "steps": []
+    },
+    "postgresql/postgresql-40-15/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 19233,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Why does putting max(temp_lo) directly in WHERE fail when finding the city with the highest low temperature, and how does the tutorial rewrite it?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "competitive-programming/cp-extra-39/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#proof-of-correctness",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#minimum-spanning-tree-kruskal-with-disjoint-set-union",
+        "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#minimum-spanning-tree-kruskals-algorithm"
+      ],
+      "tool_calls": 6,
+      "seed_parity": true,
+      "elapsed_ms": 30119,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Вводная часть реализации Краскала с СНМ отправляет к основной статье. Что там говорится о единственности минимального остова, когда все веса рёбер различны?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#properties-of-the-minimum-spanning-tree"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#minimum-spanning-tree-kruskals-algorithm"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal.md#minimum-spanning-tree-kruskals-algorithm"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#practice-problems"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "cp-algorithms:core/cp-algorithms/src/graph/mst_kruskal_with_dsu.md#minimum-spanning-tree-kruskal-with-disjoint-set-union"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-15/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 20752,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Why does putting max(temp_lo) directly in WHERE fail when finding the city with the highest low temperature, and how does the tutorial rewrite it?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-28/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-transactions.html#note",
+        "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12533,
+      "steps": []
+    },
+    "postgresql/postgresql-40-15/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 16109,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Why does putting max(temp_lo) directly in WHERE fail when finding the city with the highest low temperature, and how does the tutorial rewrite it?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-agg.html#TUTORIAL-AGG"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-28/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-transactions.html#note",
+        "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 20640,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "In a transfer transaction, how do ROLLBACK and ROLLBACK TO a savepoint differ in which earlier updates can still be committed?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#note"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#note"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-28/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-transactions.html#note",
+        "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 21211,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "In a transfer transaction, how do ROLLBACK and ROLLBACK TO a savepoint differ in which earlier updates can still be committed?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS",
+            "offset": 3200
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#note"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-32/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 16863,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The SQL Language contents point to Populating a Table With Rows. What bulk-loading alternative does that lesson give for a large flat-text file, and why is it faster?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-28/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-transactions.html#note",
+        "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 22083,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "In a transfer transaction, how do ROLLBACK and ROLLBACK TO a savepoint differ in which earlier updates can still be committed?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#note"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-transactions.html#TUTORIAL-TRANSACTIONS"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-32/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 20788,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The SQL Language contents point to Populating a Table With Rows. What bulk-loading alternative does that lesson give for a large flat-text file, and why is it faster?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-32/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE",
+        "postgresql:core/tutorial-sql.html#TUTORIAL-SQL"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 18020,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The SQL Language contents point to Populating a Table With Rows. What bulk-loading alternative does that lesson give for a large flat-text file, and why is it faster?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "postgresql/postgresql-40-32/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "postgresql:core/tutorial-populate.html#TUTORIAL-POPULATE"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 10766,
+      "steps": []
+    },
+    "python/python-002/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/controlflow.html#for-statements",
+        "python-docs:core/controlflow.html#default-argument-values"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 11552,
+      "steps": []
+    },
+    "python/python-016/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/controlflow.html#else-clauses-on-loops",
+        "python-docs:core/controlflow.html#the-range-function",
+        "python-docs:core/controlflow.html#break-and-continue-statements",
+        "python-docs:core/classes.html#iterators"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 13130,
+      "steps": []
+    },
+    "python/python-002/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#more-on-lists",
+        "python-docs:core/classes.html#a-word-about-names-and-objects"
+      ],
+      "tool_calls": 6,
+      "seed_parity": true,
+      "elapsed_ms": 29282,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I bound two names to the same list. How do I create a shallow copy so that replacing a top-level item through the new name leaves the original alone?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists",
+            "offset": 8
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists",
+            "offset": 1115
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/classes.html#a-word-about-names-and-objects"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-002/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#more-on-lists",
+        "python-docs:core/classes.html#a-word-about-names-and-objects"
+      ],
+      "tool_calls": 5,
+      "seed_parity": true,
+      "elapsed_ms": 28525,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I bound two names to the same list. How do I create a shallow copy so that replacing a top-level item through the new name leaves the original alone?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists",
+            "offset": 1115
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/classes.html#a-word-about-names-and-objects"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-016/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/controlflow.html#else-clauses-on-loops",
+        "python-docs:core/controlflow.html#the-range-function",
+        "python-docs:core/controlflow.html#break-and-continue-statements",
+        "python-docs:core/controlflow.html#for-statements",
+        "python-docs:core/classes.html#iterators"
+      ],
+      "tool_calls": 5,
+      "seed_parity": true,
+      "elapsed_ms": 26964,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I want to scan integer candidates from 0 up to but excluding a limit and run a fallback only if the scan finds no match and never breaks. How do range() and a for loop's else block work together?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#else-clauses-on-loops"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#the-range-function"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#for-statements"
+          },
+          "failed": true
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#for-statements"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-002/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#more-on-lists"
+      ],
+      "tool_calls": 8,
+      "seed_parity": true,
+      "elapsed_ms": 30104,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I bound two names to the same list. How do I create a shallow copy so that replacing a top-level item through the new name leaves the original alone?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#tuples-and-sequences"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#data-structures"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists",
+            "offset": 1
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#more-on-lists",
+            "offset": 1250
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/classes.html#private-variables"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/classes.html#classes"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-033/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#tuples-and-sequences",
+        "python-docs:core/controlflow.html#arbitrary-argument-lists",
+        "python-docs:core/controlflow.html#more-on-defining-functions",
+        "python-docs:core/controlflow.html#keyword-arguments"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12552,
+      "steps": []
+    },
+    "python/python-016/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/controlflow.html#else-clauses-on-loops",
+        "python-docs:core/controlflow.html#the-range-function",
+        "python-docs:core/controlflow.html#break-and-continue-statements",
+        "python-docs:core/controlflow.html#for-statements"
+      ],
+      "tool_calls": 5,
+      "seed_parity": true,
+      "elapsed_ms": 26309,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I want to scan integer candidates from 0 up to but excluding a limit and run a fallback only if the scan finds no match and never breaks. How do range() and a for loop's else block work together?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#else-clauses-on-loops"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#the-range-function"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#for-statements"
+          },
+          "failed": true
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#for-statements"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-016/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/controlflow.html#else-clauses-on-loops",
+        "python-docs:core/controlflow.html#the-range-function",
+        "python-docs:core/controlflow.html#break-and-continue-statements",
+        "python-docs:core/controlflow.html#for-statements"
+      ],
+      "tool_calls": 7,
+      "seed_parity": true,
+      "elapsed_ms": 30095,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "I want to scan integer candidates from 0 up to but excluding a limit and run a fallback only if the scan finds no match and never breaks. How do range() and a for loop's else block work together?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#else-clauses-on-loops"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#else-clauses-on-loops"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#the-range-function"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#the-range-function"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#more-control-flow-tools"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#for-statements"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-033/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#tuples-and-sequences",
+        "python-docs:core/controlflow.html#arbitrary-argument-lists"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 16160,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The section on arbitrary argument lists says extra positional arguments arrive as a tuple and links to the tuple guide. In that guide, what punctuation makes one value into a one-item tuple, and how do you write the empty case?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/controlflow.html#arbitrary-argument-lists"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-033/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#tuples-and-sequences",
+        "python-docs:core/controlflow.html#arbitrary-argument-lists"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 17659,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The section on arbitrary argument lists says extra positional arguments arrive as a tuple and links to the tuple guide. In that guide, what punctuation makes one value into a one-item tuple, and how do you write the empty case?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#tuples-and-sequences"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "python/python-033/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "python-docs:core/datastructures.html#tuples-and-sequences",
+        "python-docs:core/controlflow.html#arbitrary-argument-lists"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 17861,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The section on arbitrary argument lists says extra positional arguments arrive as a tuple and links to the tuple guide. In that guide, what punctuation makes one value into a one-item tuple, and how do you write the empty case?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "python-docs:core/datastructures.html#tuples-and-sequences"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-15/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+        "pro-git:core/Git-Basics-Tagging.html#_creating_tags"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12103,
+      "steps": []
+    },
+    "pro-git/pro-git-40-15/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+        "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 18709,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "What information does a lightweight tag keep, and which tag options should I leave off to create one?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Basics-Tagging.html#_git_tagging"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-15/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+        "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 20939,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "What information does a lightweight tag keep, and which tag options should I leave off to create one?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Basics-Tagging.html#_tagging_later"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-15/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Basics-Tagging.html#_lightweight_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_git_tagging",
+        "pro-git:core/Git-Basics-Tagging.html#_creating_tags",
+        "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 23379,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "What information does a lightweight tag keep, and which tag options should I leave off to create one?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Basics-Tagging.html#_annotated_tags"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-31/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+        "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_remote_branches"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 13497,
+      "steps": []
+    },
+    "pro-git/pro-git-40-31/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+        "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_master",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_pushing_branches",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 25447,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "At the end of an iteration I want to list branches already merged into my current branch, then rename a remaining topic branch locally and publish its new name as its upstream. Which commands handle those stages?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Remote-Branches.html#_pushing_branches"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_changing_master"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_changing_master"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-31/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+        "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_master",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_pushing_branches",
+        "pro-git:core/Git-Branching-Remote-Branches.html#_tracking_branches"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 28896,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "At the end of an iteration I want to list branches already merged into my current branch, then rename a remaining topic branch locally and publish its new name as its upstream. Which commands handle those stages?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_changing_master"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name"
+          },
+          "failed": true
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Remote-Branches.html#_pushing_branches"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-40/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+        "pro-git:core/Git-Basics-Working-with-Remotes.html#_fetching_and_pulling"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 13058,
+      "steps": []
+    },
+    "pro-git/pro-git-40-31/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_a_branch_name",
+        "pro-git:core/Git-Branching-Branch-Management.html#_branch_management",
+        "pro-git:core/Git-Branching-Branch-Management.html#_changing_master"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 23007,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "At the end of an iteration I want to list branches already merged into my current branch, then rename a remaining topic branch locally and publish its new name as its upstream. Which commands handle those stages?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_branch_management"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#main"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Branch-Management.html#_changing_master"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-40/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+        "pro-git:core/Git-Basics-Working-with-Remotes.html#_fetching_and_pulling"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 21772,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The recovery recipe recommends rebasing instead of merging and refers to the earlier force-push scenario. In that linked example, what does an ordinary pull include and why do some commits look duplicated in the log?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "pro-git/pro-git-40-40/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+        "pro-git:core/Git-Basics-Working-with-Remotes.html#_fetching_and_pulling"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 17167,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The recovery recipe recommends rebasing instead of merging and refers to the earlier force-push scenario. In that linked example, what does an ordinary pull include and why do some commits look duplicated in the log?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-30/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12939,
+      "steps": []
+    },
+    "pro-git/pro-git-40-40/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase",
+        "pro-git:core/Git-Branching-Rebasing.html#_rebasing",
+        "pro-git:core/Git-Basics-Working-with-Remotes.html#_fetching_and_pulling"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 24529,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The recovery recipe recommends rebasing instead of merging and refers to the earlier force-push scenario. In that linked example, what does an ordinary pull include and why do some commits look duplicated in the log?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_peril"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "pro-git:core/Git-Branching-Rebasing.html#_rebase_rebase"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-30/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 14936,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Каким актам подчиняются судьи согласно конституционной норме об их независимости?",
+            "k": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-30/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 19722,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Каким актам подчиняются судьи согласно конституционной норме об их независимости?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#статья-120"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-30/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-120",
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-7-судебная-власть-и-прокуратура19"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 14596,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Каким актам подчиняются судьи согласно конституционной норме об их независимости?",
+            "k": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-16/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 11706,
+      "steps": []
+    },
+    "constitution/constitution-40-16/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 15852,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Из каких жилищных фондов, по статье о праве на жилище, может предоставляться жильё малоимущим и другим указанным в законе нуждающимся?",
+            "k": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-16/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 21186,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Из каких жилищных фондов, по статье о праве на жилище, может предоставляться жильё малоимущим и другим указанным в законе нуждающимся?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-2-права-и-свободы-человека-и-гражданина"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-16/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+      ],
+      "tool_calls": 2,
+      "seed_parity": true,
+      "elapsed_ms": 18661,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "Из каких жилищных фондов, по статье о праве на жилище, может предоставляться жильё малоимущим и другим указанным в законе нуждающимся?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#статья-40"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-35/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-82",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-92",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-115",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-113"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 13609,
+      "steps": []
+    },
+    "constitution/constitution-40-35/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-82",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-92"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 22641,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "В какой главе нужно искать одновременно порядок принесения присяги Президентом и правовую силу его указов и распоряжений?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "constitution/constitution-40-35/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-82",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-92"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 23655,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "В какой главе нужно искать одновременно порядок принесения присяги Президентом и правовую силу его указов и распоряжений?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-02/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/install.html#set-up-a-database",
+        "django:core/install.html#quick-install-guide",
+        "django:core/tutorial02.html#database-setup",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 11650,
+      "steps": []
+    },
+    "constitution/constitution-40-35/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-82",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-90",
+        "rossiyskaya-gazeta:core/constitution-2020.html#статья-92"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 21838,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "В какой главе нужно искать одновременно порядок принесения присяги Президентом и правовую силу его указов и распоряжений?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#статья-82"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "rossiyskaya-gazeta:core/constitution-2020.html#глава-4-президент-российской-федерации"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-02/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/install.html#set-up-a-database",
+        "django:core/install.html#quick-install-guide",
+        "django:core/install.html#install-python",
+        "django:core/tutorial02.html#database-setup",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 22232,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "When is the separate database setup step in Django's quick install guide necessary?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#set-up-a-database"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#install-python"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#database-setup"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-18/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+        "django:core/tutorial02.html#creating-models",
+        "django:core/tutorial02.html#activating-models",
+        "django:core/tutorial07.html#adding-related-objects",
+        "django:core/tutorial03.html#use-the-template-system",
+        "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+        "django:core/reusable-apps.html#packaging-your-app",
+        "django:core/tutorial04.html#write-a-minimal-form"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 14077,
+      "steps": []
+    },
+    "django/django-40-02/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/install.html#set-up-a-database",
+        "django:core/install.html#quick-install-guide",
+        "django:core/install.html#install-python",
+        "django:core/tutorial02.html#database-setup",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 20469,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "When is the separate database setup step in Django's quick install guide necessary?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#quick-install-guide"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/install.html#install-python"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#set-up-a-database"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-02/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/install.html#set-up-a-database",
+        "django:core/install.html#quick-install-guide",
+        "django:core/install.html#install-python",
+        "django:core/tutorial02.html#database-setup",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 22066,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "When is the separate database setup step in Django's quick install guide necessary?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#set-up-a-database"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/install.html#install-python"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#database-setup"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-18/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial02.html#creating-models",
+        "django:core/tutorial02.html#activating-models",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 20609,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "After writing the Question and Choice classes, what relationship do they represent and what settings entry tells Django to include the polls models?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#creating-models"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#activating-models"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-18/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial02.html#creating-models",
+        "django:core/tutorial02.html#activating-models",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2",
+        "django:core/tutorial03.html#use-the-template-system"
+      ],
+      "tool_calls": 5,
+      "seed_parity": true,
+      "elapsed_ms": 27280,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "After writing the Question and Choice classes, what relationship do they represent and what settings entry tells Django to include the polls models?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#creating-models"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#activating-models"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#playing-with-the-api"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-18/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial02.html#creating-models",
+        "django:core/tutorial02.html#activating-models",
+        "django:core/tutorial02.html#writing-your-first-django-app-part-2"
+      ],
+      "tool_calls": 3,
+      "seed_parity": true,
+      "elapsed_ms": 21099,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "After writing the Question and Choice classes, what relationship do they represent and what settings entry tells Django to include the polls models?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#creating-models"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial02.html#activating-models"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-34/single": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial03.html#writing-more-views",
+        "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+        "django:core/tutorial04.html#write-a-minimal-form",
+        "django:core/tutorial03.html#namespacing-url-names",
+        "django:core/tutorial04.html#amend-urlconf",
+        "django:core/tutorial01.html#write-your-first-view",
+        "django:core/tutorial01.html#writing-your-first-django-app-part-1"
+      ],
+      "tool_calls": 1,
+      "seed_parity": true,
+      "elapsed_ms": 12903,
+      "steps": []
+    },
+    "django/django-40-34/route": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial03.html#writing-more-views",
+        "django:core/tutorial04.html#write-a-minimal-form",
+        "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+        "django:core/tutorial04.html#amend-urlconf",
+        "django:core/tutorial03.html#namespacing-url-names",
+        "django:core/tutorial01.html#write-your-first-view"
+      ],
+      "tool_calls": 5,
+      "seed_parity": true,
+      "elapsed_ms": 25375,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The voting form chapter refers back to the earlier URLconf. What argument does the vote route capture from /polls/5/vote/, and what does the converter mean?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial03.html#writing-more-views"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial03.html#writing-more-views"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial04.html#write-a-minimal-form"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial04.html#write-a-minimal-form"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-34/rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial03.html#writing-more-views",
+        "django:core/tutorial04.html#write-a-minimal-form",
+        "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+        "django:core/tutorial04.html#amend-urlconf",
+        "django:core/tutorial03.html#namespacing-url-names"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 24597,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The voting form chapter refers back to the earlier URLconf. What argument does the vote route capture from /polls/5/vote/, and what does the converter mean?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial03.html#writing-more-views"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial04.html#write-a-minimal-form"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial03.html#writing-more-views"
+          },
+          "failed": false
+        }
+      ]
+    },
+    "django/django-40-34/hybrid_rst": {
+      "status": "ok",
+      "ranked_ids": [
+        "django:core/tutorial03.html#writing-more-views",
+        "django:core/tutorial04.html#write-a-minimal-form",
+        "django:core/tutorial03.html#writing-your-first-django-app-part-3",
+        "django:core/tutorial04.html#amend-urlconf",
+        "django:core/tutorial03.html#namespacing-url-names",
+        "django:core/tutorial01.html#write-your-first-view"
+      ],
+      "tool_calls": 4,
+      "seed_parity": true,
+      "elapsed_ms": 25803,
+      "steps": [
+        {
+          "tool": "search_sections",
+          "arguments": {
+            "query": "The voting form chapter refers back to the earlier URLconf. What argument does the vote route capture from /polls/5/vote/, and what does the converter mean?",
+            "k": 10
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial03.html#writing-more-views"
+          },
+          "failed": false
+        },
+        {
+          "tool": "read_section",
+          "arguments": {
+            "section_id": "django:core/tutorial04.html#write-a-minimal-form"
+          },
+          "failed": false
+        },
+        {
+          "tool": "expand_section",
+          "arguments": {
+            "section_id": "django:core/tutorial04.html#write-a-minimal-form"
+          },
+          "failed": false
+        }
+      ]
+    }
+  },
+  "follow_link": {
+    "attempts": 1,
+    "successes": 1
+  }
+}

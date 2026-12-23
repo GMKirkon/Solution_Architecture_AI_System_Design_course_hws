@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from typing import Any
 from urllib.parse import urlsplit
 
 from pydantic import TypeAdapter, ValidationError
@@ -271,10 +272,10 @@ def _route_steps(
     return steps
 
 
-def _parse_turn(
-    stdout: str, *, query: str, k: int, mode: str, extra_context: bool, snapshot_id: str, model: str,
+def _verified_mcp_turn(
+    stdout: str, *, query: str, k: int, mode: str, extra_context: bool, snapshot_id: str,
     route_budget: int = 0, rst: bool = False, hybrid_rst: bool = False,
-) -> dict:
+) -> tuple[SearchResult, list[dict], str, Any]:
     try:
         events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
         starts = [i for i, event in enumerate(events) if event["type"] == "turn.started"]
@@ -314,6 +315,21 @@ def _parse_turn(
         if final.get("phase") not in (None, "final_answer"):
             raise AnswerError("Codex не вернул финальный ответ. Повтори запрос.")
         response = json.loads(final["text"])
+    except (AttributeError, CheckError, KeyError, TypeError, ValueError, ValidationError) as exc:
+        raise AnswerError("Не удалось прочитать ответ Codex и доказательства поиска. Повтори запрос.") from exc
+
+    return retrieval, steps, call["id"], response
+
+
+def _parse_turn(
+    stdout: str, *, query: str, k: int, mode: str, extra_context: bool, snapshot_id: str, model: str,
+    route_budget: int = 0, rst: bool = False, hybrid_rst: bool = False,
+) -> dict:
+    retrieval, steps, call_id, response = _verified_mcp_turn(
+        stdout, query=query, k=k, mode=mode, extra_context=extra_context, snapshot_id=snapshot_id,
+        route_budget=route_budget, rst=rst, hybrid_rst=hybrid_rst,
+    )
+    try:
         answer, citations = response["answer"], response["citations"]
         if (
             set(response) != {"answer", "citations"} or not isinstance(answer, str) or not answer.strip()
@@ -337,7 +353,7 @@ def _parse_turn(
         "answer": answer.strip(),
         "citations": list(dict.fromkeys(citations)),
         "model": model,
-        "tool_call_id": call["id"],
+        "tool_call_id": call_id,
         "retrieval": retrieval,
         **({"route_steps": steps} if route_budget else {}),
     }
