@@ -90,7 +90,8 @@ def test_search_and_answer_use_the_requested_corpus_without_changing_the_default
     def search(view, encode_query, query, k, *, extra_context):
         return {"snapshot_id": view.snapshot_id, "mode": view.mode}
 
-    def answer(index, hf_home, *, query, mode, k, extra_context, model, route_budget, reasoning_effort, rst, hybrid_rst):
+    def answer(index, hf_home, *, query, mode, k, extra_context, model, route_budget, reasoning_effort, rst, hybrid_rst, codex):
+        assert codex == "/test/bin/codex"
         used_indexes.append((index, route_budget, rst, hybrid_rst))
         return {"retrieval": {"snapshot_id": index.name}}
 
@@ -99,7 +100,9 @@ def test_search_and_answer_use_the_requested_corpus_without_changing_the_default
     monkeypatch.setattr("rag_lab.gui.search_sections", search)
     monkeypatch.setattr("rag_lab.gui.answer_query", answer)
     indexes = {"algorithms": ("Algorithms", Path("algorithms-index")), "python": ("Python", Path("python-index"))}
-    app = Application(indexes, Path("hf"), "model", SimpleNamespace(identity={}, encode_query=None))
+    app = Application(
+        indexes, Path("hf"), "model", SimpleNamespace(identity={}, encode_query=None), codex="/test/bin/codex",
+    )
     default = GuiRequest("same query", "structure", 5, False)
     python = GuiRequest("same query", "baseline", 5, False, "python")
 

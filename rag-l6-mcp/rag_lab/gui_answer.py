@@ -55,6 +55,7 @@ def _command(
     index: Path, hf_home: Path, mode: str, extra_context: bool, model: str, schema: Path, *,
     retrieval: str = "dense", rerank: bool = False, route_budget: int = 0,
     reasoning_effort: str | None = None, rst: bool = False, hybrid_rst: bool = False,
+    codex: str = "codex",
 ) -> list[str]:
     env = {"HF_HOME": str(hf_home), "HF_HUB_OFFLINE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
     params = _stdio(index, mode, env, extra_context=extra_context)
@@ -85,7 +86,7 @@ def _command(
     if reasoning_effort is not None:
         options["model_reasoning_effort"] = reasoning_effort
     command = [
-        "codex", "exec", "--json", "--ephemeral", "--ignore-user-config",
+        codex, "exec", "--json", "--ephemeral", "--ignore-user-config",
         "--sandbox", "read-only", "--model", model, "--output-schema", str(schema),
     ]
     for feature in ("plugins", "apps", "shell_tool", "multi_agent", "hooks", "goals", "memories"):
@@ -374,6 +375,7 @@ def answer_query(
     index: Path, hf_home: Path, *, query: str, mode: str, k: int, extra_context: bool, model: str,
     retrieval: str = "dense", rerank: bool = False, route_budget: int = 0,
     reasoning_effort: str | None = None, rst: bool = False, hybrid_rst: bool = False,
+    codex: str = "codex",
 ) -> dict:
     """Answer an arbitrary corpus question using the actual search tool response."""
     query = query.strip()
@@ -400,7 +402,7 @@ def answer_query(
             command = _command(
                 index, hf_home.resolve(), mode, extra_context, model, schema,
                 retrieval=retrieval, rerank=rerank, route_budget=route_budget,
-                reasoning_effort=reasoning_effort, rst=rst, hybrid_rst=hybrid_rst,
+                reasoning_effort=reasoning_effort, rst=rst, hybrid_rst=hybrid_rst, codex=codex,
             )
             result = subprocess.run(
                 [*command, _prompt(query, k, route_budget, rst=rst, hybrid_rst=hybrid_rst)],

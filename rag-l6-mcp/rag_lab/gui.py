@@ -24,6 +24,7 @@ from rag_lab.search import search_sections
 
 _PROJECT = Path(__file__).resolve().parents[1]
 _ASSETS = Path(__file__).with_name("gui_assets")
+_CODEX_DESKTOP = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
 _MODES = ("baseline", "structure")
 _MAX_BODY = 32 * 1024
 _FILES = {
@@ -32,6 +33,7 @@ _FILES = {
     "/app.js": ("app.js", "text/javascript"),
 }
 _INDEXES = {
+    "algorithms-expanded": ("Спортивное программирование · расширенный", _PROJECT / "artifacts/expanded-index"),
     "algorithms": ("Спортивное программирование", _PROJECT / "artifacts/index"),
     "postgresql": ("PostgreSQL 17", _PROJECT / "artifacts/corpora/postgresql/index"),
     "python": ("Python 3.12.13", _PROJECT / "artifacts/corpora/python/index"),
@@ -102,11 +104,12 @@ class Corpus:
 class Application:
     def __init__(
         self, indexes: dict[str, tuple[str, Path]], hf_home: Path, model: str, encoder, *,
-        skip_unavailable: bool = False, reasoning_effort: str | None = None,
+        skip_unavailable: bool = False, reasoning_effort: str | None = None, codex: str = "codex",
     ) -> None:
         self.hf_home = hf_home
         self.model = model
         self.reasoning_effort = reasoning_effort
+        self.codex = codex
         self.encoder = encoder
         self.corpora: dict[str, Corpus] = {}
         for key, (label, index) in indexes.items():
@@ -141,7 +144,7 @@ class Application:
             "corpora": corpora,
             "answer_model": self.model,
             "answer_effort": self.reasoning_effort,
-            "codex_available": shutil.which("codex") is not None,
+            "codex_available": shutil.which(self.codex) is not None,
         }
 
     def _corpus(self, request: Request) -> Corpus:
@@ -176,6 +179,7 @@ class Application:
                 model=self.model,
                 route_budget=DOCUMENT_ROUTE_BUDGET if request.document_route else 0,
                 reasoning_effort=self.reasoning_effort,
+                codex=self.codex,
                 rst=request.rst,
                 hybrid_rst=request.hybrid_rst,
             )
@@ -273,7 +277,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Open only this index instead of the available corpora")
     parser.add_argument("--hf-home", type=Path, default=_PROJECT / "artifacts/hf")
-    parser.add_argument("--model", default="gpt-6-sol")
+    parser.add_argument("--codex", help="Codex CLI executable, defaults to the desktop CLI or codex on PATH")
+    parser.add_argument("--model", default="gpt-6.2-sol")
     parser.add_argument("--reasoning-effort", help="Override the reasoning effort for Codex answers")
     parser.add_argument("--port", type=int, default=8765, help="Local port, or 0 for an available port")
     parser.add_argument("--no-browser", action="store_true")
@@ -296,7 +301,7 @@ def main() -> None:
             indexes = {key: (label, index)}
         app = Application(
             indexes, args.hf_home.resolve(), args.model, E5Encoder(), skip_unavailable=args.index is None,
-            reasoning_effort=args.reasoning_effort,
+            reasoning_effort=args.reasoning_effort, codex=args.codex or shutil.which(_CODEX_DESKTOP) or "codex",
         )
         server = LocalServer(("127.0.0.1", args.port), app)
     except (OSError, ValueError) as exc:

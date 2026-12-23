@@ -35,6 +35,7 @@ def prepare_corpus(manifest_path: Path) -> dict:
     manifest = json.loads(manifest_bytes)
     if manifest.get("format") not in (1, 2):
         raise ValueError(f"unsupported corpus manifest format: {manifest.get('format')!r}")
+    document_prefixes = tuple(manifest.get("document_prefixes", ["core/"]))
 
     contents: dict[str, bytes] = {}
     for entry in manifest["files"]:
@@ -54,7 +55,7 @@ def prepare_corpus(manifest_path: Path) -> dict:
     diagnostics: list[dict] = []
     for entry in manifest["files"]:
         name = entry["path"]
-        if entry["role"] != "document" or not name.startswith("core/"):
+        if entry["role"] != "document" or not name.startswith(document_prefixes):
             continue
         if manifest["format"] == 2 and "access" not in entry:
             raise ValueError(f"Missing document access for {name}")

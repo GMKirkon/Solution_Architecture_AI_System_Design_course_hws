@@ -44,6 +44,22 @@ uv run --locked pytest
 
 Первая сборка загружает открытый `intfloat/multilingual-e5-small` на ревизии `614241f622f53c4eeff9890bdc4f31cfecc418b3`. После загрузки для повторных прогонов можно задать `HF_HUB_OFFLINE=1`. При повторной сборке используйте свободный путь `index --out artifacts/rebuilt-index` и передайте его параметром `--index`. Сборка публикует готовый снимок целиком.
 
+## Расширенный спортпрог
+
+В расширенном снимке 124 документа, 921 раздел и 1 095 162 символа нормализованного текста. Он добавляет динамическое программирование, структуры данных, графы, строки и геометрию из CP-Algorithms, USACO Guide и Hello Algo, а также русские заметки. Исходные тексты и атрибуция лежат в [expanded](../rag-l6-corpus/expanded), список файлов и хеши зафиксированы в [отдельном манифесте](../rag-l6-corpus/manifest-expanded.json). Для замеров L6 используется исходный снимок.
+
+Готовый расширенный индекс входит в репозиторий. GUI открывает его по умолчанию. Для пересборки из `rag-l6-mcp` выполните:
+
+```sh
+export HF_HOME="$PWD/artifacts/hf"
+uv run --locked python -m rag_lab.cli prepare --manifest ../rag-l6-corpus/manifest-expanded.json --out artifacts/expanded-corpus.json
+uv run --locked python -m rag_lab.cli index --prepared artifacts/expanded-corpus.json --out artifacts/expanded-index
+uv run --locked python -m rag_lab.cli search --index artifacts/expanded-index \
+  --query "Как посчитать множество максимальной суммы стоимости, веса не больше W"
+```
+
+В GUI выберите пример **Рюкзак 0/1**. Для запуска одной коллекции можно указать `--index artifacts/expanded-index`.
+
 ## Снимки документации для сравнения
 
 У каждого корпуса свой снимок. Все пять используют ту же ревизию multilingual E5, окно в 256 токенов и перекрытие 32 токена. Поиск, агрегация и MCP остаются общими. [Манифесты с URL и SHA-256](scripts/corpora)

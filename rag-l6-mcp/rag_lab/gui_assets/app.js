@@ -28,11 +28,17 @@ const corpusStatus = document.querySelector("#corpus-status");
 const corpora = new Map();
 const lastResults = new Map();
 
+const algorithmsExamples = [
+  ["Дейкстра и очередь", "Базовая статья CP-Algorithms о Дейкстре отсылает к разреженному случаю. Где показано, как обойтись без decrease-key и что делать с устаревшей парой в очереди?", true],
+  ["Недостижимая вершина", "Что именно выводить, если в задаче Shortest Path на Library Checker путь из s в t отсутствует?"],
+  ["Сжатие пути в DSU", "В каком разделе CP-Algorithms собраны сжатие пути, объединение по рангу и итоговая сложность DSU?"]
+];
+
 const sampleQueries = {
-  algorithms: [
-    ["Дейкстра и очередь", "Базовая статья CP-Algorithms о Дейкстре отсылает к разреженному случаю. Где показано, как обойтись без decrease-key и что делать с устаревшей парой в очереди?", true],
-    ["Недостижимая вершина", "Что именно выводить, если в задаче Shortest Path на Library Checker путь из s в t отсутствует?"],
-    ["Сжатие пути в DSU", "В каком разделе CP-Algorithms собраны сжатие пути, объединение по рангу и итоговая сложность DSU?"]
+  algorithms: algorithmsExamples,
+  "algorithms-expanded": [
+    ["Рюкзак 0/1", "Как посчитать множество максимальной суммы стоимости, веса не больше W"],
+    ...algorithmsExamples
   ],
   postgresql: [["Оконные функции", "How do window functions differ from regular aggregate functions in how they return rows?"]],
   python: [["Список как стек", "How can a Python list be used as a last-in, first-out stack?"]],

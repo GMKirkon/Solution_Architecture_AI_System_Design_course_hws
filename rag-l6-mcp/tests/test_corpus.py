@@ -84,6 +84,27 @@ class FixtureTests(unittest.TestCase):
         document = corpus["documents"][0]
         self.assertIn("# This is a comment", document["text"][code["start"]:code["end"]])
 
+    def test_manifest_can_opt_in_to_additional_document_prefixes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.manifest(Path(temp), {
+                "core/example.md": "# Core\n\nThe default document.\n",
+                "expanded/example.md": "# Expanded\n\nAn optional document.\n",
+                "parallel/example.md": "# Parallel\n\nA separate document.\n",
+            })
+            default_corpus = prepare_corpus(path)
+
+            manifest = json.loads(path.read_bytes())
+            manifest["document_prefixes"] = ["core/", "expanded/"]
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            expanded_corpus = prepare_corpus(path)
+
+        self.assertEqual([doc["path"] for doc in default_corpus["documents"]], ["core/example.md"])
+        self.assertEqual(
+            [doc["path"] for doc in expanded_corpus["documents"]],
+            ["core/example.md", "expanded/example.md"],
+        )
+        self.assertEqual(expanded_corpus["documents"][0], default_corpus["documents"][0])
+
     def test_html_recovers_headings_and_resolves_links_to_original_sections(self):
         with tempfile.TemporaryDirectory() as temp:
             path = self.manifest(Path(temp), {

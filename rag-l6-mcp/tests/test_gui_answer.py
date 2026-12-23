@@ -317,8 +317,10 @@ def test_document_route_rejects_invalid_tool_proof(change):
 def test_answer_query_runs_validated_read_only_command(tmp_path, monkeypatch, retrieval, rerank):
     (tmp_path / "manifest.json").write_text(json.dumps({"snapshot_id": "pinned"}), encoding="utf-8")
 
+    codex = "/test/bin/codex" if rerank else "codex"
+
     def run(command, **kwargs):
-        assert command[:2] == ["codex", "exec"]
+        assert command[:2] == [codex, "exec"]
         assert "--ignore-user-config" in command
         assert command[command.index("--sandbox") + 1] == "read-only"
         assert 'web_search="disabled"' in command
@@ -338,6 +340,6 @@ def test_answer_query_runs_validated_read_only_command(tmp_path, monkeypatch, re
     monkeypatch.setattr("rag_lab.gui_answer.subprocess.run", run)
     response = answer_query(
         tmp_path, tmp_path, query=_QUERY, mode="structure", k=3, extra_context=False, model="pinned-model",
-        retrieval=retrieval, rerank=rerank,
+        retrieval=retrieval, rerank=rerank, codex=codex,
     )
     assert response["citations"] == [_URL]
