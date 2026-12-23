@@ -52,7 +52,9 @@ def post(base, route, payload, **headers):
 def test_serves_local_assets_and_status(app_url):
     base, _ = app_url
     with urlopen(base + "/", timeout=5) as response:
-        assert b"/app.js" in response.read()
+        html = response.read()
+        assert b"/app.js" in html
+        assert b'id="compare-methods-toggle"' in html
         assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
     with urlopen(base + "/app.css", timeout=5) as response:
         assert response.headers.get_content_type() == "text/css"
@@ -62,13 +64,14 @@ def test_serves_local_assets_and_status(app_url):
 
 def test_routes_same_query_options_to_search_and_answer(app_url):
     base, app = app_url
-    data = {"query": "  Дейкстра  ", "mode": "baseline", "k": 3, "extra_context": True}
+    data = {"query": "  Дейкстра  ", "mode": "baseline", "k": 3, "extra_context": True, "retrieval": "hybrid"}
     assert post(base, "/api/search", data)["mode"] == "baseline"
     assert post(base, "/api/answer", data)["answer"] == "fixture"
     assert [operation for operation, _ in app.requests] == ["search", "answer"]
     assert app.requests[0][1] == app.requests[1][1]
     assert app.requests[0][1].query == "Дейкстра"
     assert app.requests[0][1].extra_context is True
+    assert app.requests[0][1].retrieval == "hybrid"
     assert app.requests[1][1].document_route is False
     assert post(base, "/api/answer", {**data, "document_route": True})["answer"] == "fixture"
     assert app.requests[2][1].document_route is True
@@ -87,11 +90,13 @@ def test_search_and_answer_use_the_requested_corpus_without_changing_the_default
     def load_index(index, mode, identity):
         return SimpleNamespace(snapshot_id=index.name, mode=mode, documents={}, sections={})
 
-    def search(view, encode_query, query, k, *, extra_context):
+    def search(view, encode_query, query, k, *, extra_context, full_text, hybrid):
         return {"snapshot_id": view.snapshot_id, "mode": view.mode}
 
-    def answer(index, hf_home, *, query, mode, k, extra_context, model, route_budget, reasoning_effort, rst, hybrid_rst, codex):
+    def answer(index, hf_home, *, query, mode, k, extra_context, model, retrieval, route_budget, reasoning_effort,
+               rst, hybrid_rst, codex):
         assert codex == "/test/bin/codex"
+        assert retrieval == "dense"
         used_indexes.append((index, route_budget, rst, hybrid_rst))
         return {"retrieval": {"snapshot_id": index.name}}
 
@@ -140,6 +145,45 @@ def test_search_and_answer_use_the_requested_corpus_without_changing_the_default
         app.answer(python)
 
 
+def test_retrieval_methods_use_the_correct_scorers_and_share_a_lexical_index(monkeypatch):
+    def load_index(index, mode, identity):
+        return SimpleNamespace(snapshot_id=index.name, mode=mode)
+
+    def build_lexical(view):
+        lexical_views.append(view)
+        return SimpleNamespace(view=view)
+
+    def search(view, encode_query, query, k, *, extra_context, full_text, hybrid):
+        search_calls.append((encode_query, full_text, hybrid))
+        return {"snapshot_id": view.snapshot_id}
+
+    def answer(index, hf_home, *, retrieval, **kwargs):
+        answer_methods.append(retrieval)
+        return {"retrieval": {"snapshot_id": index.name}}
+
+    def encode_query(query):
+        return query
+
+    lexical_views, search_calls, answer_methods = [], [], []
+    monkeypatch.setattr("rag_lab.gui.load_index", load_index)
+    monkeypatch.setattr("rag_lab.gui.FullTextIndex", build_lexical)
+    monkeypatch.setattr("rag_lab.gui.search_sections", search)
+    monkeypatch.setattr("rag_lab.gui.answer_query", answer)
+    app = Application(
+        {"python": ("Python", Path("python-index"))}, Path("hf"), "model",
+        SimpleNamespace(identity={}, encode_query=encode_query),
+    )
+    for method in ("dense", "full-text", "hybrid"):
+        request = GuiRequest.parse(json.dumps({"query": "same query", "retrieval": method}).encode())
+        assert app.search(request)["snapshot_id"] == "python-index"
+        assert app.answer(request)["retrieval"]["snapshot_id"] == "python-index"
+
+    assert answer_methods == ["dense", "full-text", "hybrid"]
+    assert lexical_views == [app.corpora["python"].views["structure"]]
+    lexical = search_calls[1][1]
+    assert search_calls == [(encode_query, None, False), (None, lexical, False), (encode_query, lexical, True)]
+
+
 def test_discovery_keeps_ready_corpora_when_another_index_is_incomplete(monkeypatch, capsys):
     def load_index(index, mode, identity):
         if index.name == "incomplete":
@@ -161,7 +205,8 @@ def test_discovery_keeps_ready_corpora_when_another_index_is_incomplete(monkeypa
 def test_rejects_bad_query_and_foreign_web_origin_before_running_the_model(app_url):
     base, app = app_url
     for data in ({"query": " ", "k": 5}, {"query": "question", "k": True},
-                 {"query": "question", "mode": "other"}, {"query": "question", "corpus": []}):
+                 {"query": "question", "mode": "other"}, {"query": "question", "corpus": []},
+                 {"query": "question", "retrieval": "rrf"}, {"query": "question", "retrieval": []}):
         with pytest.raises(HTTPError) as error:
             post(base, "/api/search", data)
         assert error.value.code == 400

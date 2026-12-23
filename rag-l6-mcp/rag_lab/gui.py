@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -19,6 +19,7 @@ import webbrowser
 from rag_lab.contracts import SearchView
 from rag_lab.gui_answer import DOCUMENT_ROUTE_BUDGET, AnswerError, answer_query
 from rag_lab.index import load_index
+from rag_lab.lexical import FullTextIndex
 from rag_lab.search import search_sections
 
 
@@ -26,6 +27,7 @@ _PROJECT = Path(__file__).resolve().parents[1]
 _ASSETS = Path(__file__).with_name("gui_assets")
 _CODEX_DESKTOP = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
 _MODES = ("baseline", "structure")
+_RETRIEVALS = ("dense", "full-text", "hybrid")
 _MAX_BODY = 32 * 1024
 _FILES = {
     "/": ("index.html", "text/html"),
@@ -53,6 +55,7 @@ class Request:
     document_route: bool = False
     rst: bool = False
     hybrid_rst: bool = False
+    retrieval: str = "dense"
 
     @classmethod
     def parse(cls, body: bytes) -> Request:
@@ -70,10 +73,13 @@ class Request:
         document_route = fields.get("document_route", False)
         rst = fields.get("rst", False)
         hybrid_rst = fields.get("hybrid_rst", False)
+        retrieval = fields.get("retrieval", "dense")
         if not isinstance(query, str) or not query.strip() or len(query) > 2000:
             raise ValueError("Введи вопрос длиной от 1 до 2000 символов.")
         if mode not in _MODES:
             raise ValueError("Выбери baseline или structure.")
+        if retrieval not in _RETRIEVALS:
+            raise ValueError("Неизвестный метод поиска.")
         if type(k) is not int or not 1 <= k <= 10:
             raise ValueError("Число результатов должно быть целым от 1 до 10.")
         if type(extra) is not bool:
@@ -87,7 +93,7 @@ class Request:
         if type(hybrid_rst) is not bool:
             raise ValueError("Укажи, требуется ли гибридный RST.")
         rst = rst or hybrid_rst
-        return cls(query.strip(), mode, k, extra, corpus, document_route or rst, rst, hybrid_rst)
+        return cls(query.strip(), mode, k, extra, corpus, document_route or rst, rst, hybrid_rst, retrieval)
 
 
 class AnswerBusyError(RuntimeError):
@@ -99,6 +105,7 @@ class Corpus:
     label: str
     index: Path
     views: dict[str, SearchView]
+    full_text: dict[str, FullTextIndex] = field(default_factory=dict)
 
 
 class Application:
@@ -154,14 +161,22 @@ class Application:
         return self.corpora[key]
 
     def search(self, request: Request) -> dict:
-        view = self._corpus(request).views[request.mode]
+        corpus = self._corpus(request)
+        view = corpus.views[request.mode]
         with self._search_lock:
+            full_text = None
+            if request.retrieval != "dense":
+                if request.mode not in corpus.full_text:
+                    corpus.full_text[request.mode] = FullTextIndex(view)
+                full_text = corpus.full_text[request.mode]
             return search_sections(
                 view,
-                self.encoder.encode_query,
+                None if request.retrieval == "full-text" else self.encoder.encode_query,
                 request.query,
                 request.k,
                 extra_context=request.extra_context,
+                full_text=full_text,
+                hybrid=request.retrieval == "hybrid",
             )
 
     def answer(self, request: Request) -> dict:
@@ -177,6 +192,7 @@ class Application:
                 k=request.k,
                 extra_context=request.extra_context,
                 model=self.model,
+                retrieval=request.retrieval,
                 route_budget=DOCUMENT_ROUTE_BUDGET if request.document_route else 0,
                 reasoning_effort=self.reasoning_effort,
                 codex=self.codex,

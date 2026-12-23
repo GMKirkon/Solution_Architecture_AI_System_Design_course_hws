@@ -242,8 +242,9 @@ kbd {
   gap: 8px 18px;
   margin-bottom: 15px;
 }
-.corpus-controls .button { min-height: 36px; margin-left: auto; }
-.corpus-controls .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-pale); }
+.comparison-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.comparison-toggles .button { min-height: 36px; }
+.comparison-toggles .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-pale); }
 .corpus-picker {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -327,6 +328,9 @@ kbd {
   align-items: start;
   gap: 20px;
 }
+.comparison-results.is-method-comparison:not(:empty) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .comparison-column { min-width: 0; }
 .comparison-column > header {
   display: flex;
@@ -337,6 +341,10 @@ kbd {
   margin: 0 0 12px;
 }
 .comparison-column > header h3 { margin: 0; overflow-wrap: anywhere; }
+.is-method-comparison .comparison-column > header { display: grid; }
+.is-method-comparison .comparison-method { margin: 0; min-height: 2.8em; font-size: 14px; }
+.is-method-comparison .result-summary { text-align: left; }
+.is-method-comparison .score { display: none; }
 .results-heading {
   display: flex;
   align-items: baseline;
@@ -535,7 +543,10 @@ details.hit-fragments { margin-top: 11px; }
   .work-grid { grid-template-columns: 1fr; gap: 16px; padding-top: 22px; margin-top: 22px; }
   .settings { padding: 13px 15px; }
   .settings h2 { margin-bottom: 12px; }
-  .comparison-results:not(:empty) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .comparison-results:not(:empty), .comparison-results.is-method-comparison:not(:empty) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
   .rst-view { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 440px) {

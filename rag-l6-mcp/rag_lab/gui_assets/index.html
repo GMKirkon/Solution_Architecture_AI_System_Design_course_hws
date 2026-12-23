@@ -40,8 +40,12 @@
             <label for="second-corpus">Второй корпус</label>
             <select id="second-corpus" name="second-corpus" disabled></select>
           </div>
-          <button type="button" class="button button-secondary" id="compare-toggle"
-            aria-pressed="false" aria-controls="second-corpus-picker" hidden>Сравнить корпуса</button>
+          <div class="comparison-toggles">
+            <button type="button" class="button button-secondary" id="compare-toggle"
+              aria-pressed="false" aria-controls="second-corpus-picker" hidden>Сравнить корпуса</button>
+            <button type="button" class="button button-secondary" id="compare-methods-toggle"
+              aria-pressed="false" aria-controls="comparison-results" hidden>Сравнить методы</button>
+          </div>
         </div>
         <label for="query">Что найти?</label>
         <textarea id="query" name="query" rows="2" maxlength="2000" required

@@ -5,6 +5,7 @@ const field = document.querySelector("#query");
 const corpus = document.querySelector("#corpus");
 const secondCorpus = document.querySelector("#second-corpus");
 const compareToggle = document.querySelector("#compare-toggle");
+const compareMethodsToggle = document.querySelector("#compare-methods-toggle");
 const comparisonResults = document.querySelector("#comparison-results");
 const mode = document.querySelector("#mode");
 const topK = document.querySelector("#top-k");
@@ -27,6 +28,11 @@ const examples = document.querySelector("#examples");
 const corpusStatus = document.querySelector("#corpus-status");
 const corpora = new Map();
 const lastResults = new Map();
+const retrievalMethods = [
+  ["dense", "Dense", "Смысловая близость E5"],
+  ["full-text", "BM25", "Совпадения слов и токенов"],
+  ["hybrid", "RRF", "Объединение рангов Dense и BM25"]
+];
 
 const algorithmsExamples = [
   ["Дейкстра и очередь", "Базовая статья CP-Algorithms о Дейкстре отсылает к разреженному случаю. Где показано, как обойтись без decrease-key и что делать с устаревшей парой в очереди?", true],
@@ -38,6 +44,7 @@ const sampleQueries = {
   algorithms: algorithmsExamples,
   "algorithms-expanded": [
     ["Рюкзак 0/1", "Как посчитать множество максимальной суммы стоимости, веса не больше W"],
+    ["Оптимизация DP", "I know where the best split for the middle column of a DP row occurs. When can I use this to bound the candidate splits for columns on either side, and which way do the bounds go?"],
     ...algorithmsExamples
   ],
   postgresql: [["Оконные функции", "How do window functions differ from regular aggregate functions in how they return rows?"]],
@@ -49,7 +56,7 @@ const sampleQueries = {
 
 let busy = false;
 let codexAvailable = false;
-let comparing = false;
+let comparisonMode = null;
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -170,7 +177,7 @@ function renderAdditional(container, contexts) {
   container.append(card);
 }
 
-function renderRoute(steps) {
+function renderRoute(container, steps) {
   const card = element("section", "context-card route-card");
   card.append(element("h3", "", "Ход исследования через MCP"));
   const list = element("ol", "route-steps");
@@ -204,10 +211,10 @@ function renderRoute(steps) {
     list.append(stepRow);
   }
   card.append(list);
-  answerContainer.append(card);
+  container.append(card);
 }
 
-function renderRst(rst, steps) {
+function renderRst(container, rst, steps) {
   const card = element("section", "context-card rst-card");
   card.append(element("h3", "", "Состояние RST"));
   const controls = element("div", "rst-controls");
@@ -260,7 +267,7 @@ function renderRst(rst, steps) {
   }
   view.append(tree, opened);
   card.append(controls, status, reason, view);
-  answerContainer.append(card);
+  container.append(card);
 
   const key = fragment => JSON.stringify([fragment.source_section_id, fragment.start, fragment.end]);
   function showStep(index) {
@@ -341,8 +348,8 @@ function renderRst(rst, steps) {
   showStep(0);
 }
 
-function renderAnswer(result, retrieval) {
-  answerContainer.replaceChildren();
+function renderAnswer(container, result, retrieval) {
+  container.replaceChildren();
   if (typeof result.answer !== "string" || !result.answer.trim()) return;
 
   const card = element("article", "answer-card");
@@ -374,10 +381,10 @@ function renderAnswer(result, retrieval) {
     linked.prepend(element("h4", "", "Источники ответа"));
     card.append(linked);
   }
-  answerContainer.append(card);
+  container.append(card);
   if (steps.length) {
-    if (retrieval.rst) renderRst(retrieval.rst, steps);
-    else renderRoute(steps);
+    if (retrieval.rst) renderRst(container, retrieval.rst, steps);
+    else renderRoute(container, steps);
   }
 }
 
@@ -386,22 +393,23 @@ function setBusy(running, answering, documentRoute = false) {
   field.readOnly = running;
   form.setAttribute("aria-busy", String(running));
   panel.setAttribute("aria-busy", String(running));
-  for (const control of [mode, topK, context, compareToggle, ...examples.querySelectorAll("button")]) {
+  for (const control of [mode, topK, context, compareToggle, compareMethodsToggle, ...examples.querySelectorAll("button")]) {
     control.disabled = running;
   }
   corpus.disabled = running || corpora.size <= 1;
-  secondCorpus.disabled = running || !comparing;
+  secondCorpus.disabled = running || comparisonMode !== "corpora";
   searchButton.disabled = running || !corpora.has(corpus.value);
-  answerButton.disabled = running || comparing || !codexAvailable;
-  routeButton.disabled = answerButton.disabled;
-  rstButton.disabled = answerButton.disabled;
-  hybridRstButton.disabled = answerButton.disabled;
+  answerButton.disabled = running || comparisonMode === "corpora" || !codexAvailable;
+  routeButton.disabled = answerButton.disabled || comparisonMode !== null;
+  rstButton.disabled = routeButton.disabled;
+  hybridRstButton.disabled = routeButton.disabled;
   pending.hidden = !running;
   if (running) {
     document.querySelector("#pending-message").textContent = documentRoute
       ? "Codex исследует связанные разделы через MCP…"
       : answering ? "Codex обращается к корпусу через MCP…"
-      : comparing ? "Ищем разделы в обоих корпусах…" : "Ищем разделы в корпусе…";
+      : comparisonMode === "methods" ? "Сравниваем Dense, BM25 и RRF…"
+      : comparisonMode === "corpora" ? "Ищем разделы в обоих корпусах…" : "Ищем разделы в корпусе…";
   }
 }
 
@@ -453,7 +461,7 @@ function resultCount(hits) {
 function showResult(result, answering, selected) {
   const retrieval = validatedRetrieval(answering ? result.retrieval : result, selected);
   empty.hidden = true;
-  if (answering) renderAnswer(result, retrieval);
+  if (answering) renderAnswer(answerContainer, result, retrieval);
   renderAdditional(extraContainer, retrieval.additional_evidence);
   renderHits(hitsContainer, retrieval.hits, !retrieval.additional_evidence?.length);
   summary.textContent = selected.label + " · " + resultCount(retrieval.hits) + duration(result.elapsed_ms);
@@ -465,7 +473,7 @@ function failureMessage(failure) {
     : failure.message;
 }
 
-function showComparison(selections, outcomes) {
+function showComparison(selections, outcomes, answering) {
   for (const [index, selected] of selections.entries()) {
     const column = element("section", "comparison-column");
     const header = element("header");
@@ -473,13 +481,20 @@ function showComparison(selections, outcomes) {
     title.id = "comparison-heading-" + index;
     column.setAttribute("aria-labelledby", title.id);
     header.append(title);
+    if (selected.description) header.append(element("p", "muted comparison-method", selected.description));
     column.append(header);
     const outcome = outcomes[index];
     if (outcome.status === "fulfilled") {
-      const {hits, additional_evidence: evidence} = outcome.value;
-      header.append(element("p", "result-summary", resultCount(hits)));
+      const {result, retrieval} = outcome.value;
+      const {hits, additional_evidence: evidence} = retrieval;
+      header.append(element("p", "result-summary", resultCount(hits) + duration(result.elapsed_ms)));
+      if (answering) {
+        const answer = element("div", "comparison-answer");
+        renderAnswer(answer, result, retrieval);
+        column.append(answer);
+      }
       const sections = element("div", "hits");
-      renderHits(sections, hits, true, "h4");
+      renderHits(sections, hits, !selected.retrieval, "h4");
       column.append(sections);
       if (evidence?.length) {
         const extra = element("div");
@@ -502,7 +517,7 @@ function selectCorpus() {
   corpusStatus.title = "Снимок " + selected.snapshot_id;
 
   const presets = sampleQueries[selected.id] || [];
-  const exampleLabel = comparing ? "Примеры · " + selected.label : "Примеры";
+  const exampleLabel = comparisonMode === "corpora" ? "Примеры · " + selected.label : "Примеры";
   examples.replaceChildren(element("span", "muted examples-label", exampleLabel));
   examples.hidden = !presets.length;
   for (const [label, query, extra = false] of presets) {
@@ -518,7 +533,7 @@ function selectCorpus() {
 
   resetResults();
   const last = lastResults.get(selected.id);
-  if (!comparing && last && last.options === JSON.stringify(queryOptions())) {
+  if (!comparisonMode && last && last.options === JSON.stringify(queryOptions())) {
     showResult(last.result, last.answering, selected);
   }
 }
@@ -539,6 +554,35 @@ async function fetchResult(endpoint, request) {
   return result;
 }
 
+async function compareResults(request, selected, other, answering) {
+  const selections = comparisonMode === "corpora"
+    ? [selected, other].map(entry => ({label: entry.label, entry}))
+    : retrievalMethods.map(([retrieval, label, description]) => ({label, retrieval, description, entry: selected}));
+  const run = async ({entry, retrieval = "dense"}) => {
+    const result = await fetchResult(answering ? "/api/answer" : "/api/search", {
+      ...request, corpus: entry.id, retrieval
+    });
+    return {result, retrieval: validatedRetrieval(answering ? result.retrieval : result, entry)};
+  };
+  let outcomes;
+  if (answering) {
+    outcomes = [];
+    for (const [index, selection] of selections.entries()) {
+      document.querySelector("#pending-message").textContent =
+        "Codex · " + selection.label + " · ответ " + (index + 1) + " из " + selections.length + "…";
+      const [outcome] = await Promise.allSettled([run(selection)]);
+      outcomes.push(outcome);
+    }
+  } else {
+    outcomes = await Promise.allSettled(selections.map(run));
+  }
+  showComparison(selections, outcomes, answering);
+  if (comparisonMode === "methods") {
+    summary.textContent = selected.label;
+    summary.hidden = false;
+  }
+}
+
 async function submitQuery(event) {
   event.preventDefault();
   const request = queryOptions();
@@ -551,12 +595,12 @@ async function submitQuery(event) {
     return;
   }
   const other = corpora.get(secondCorpus.value);
-  if (comparing && (!other || other.id === selected.id)) {
+  if (comparisonMode === "corpora" && (!other || other.id === selected.id)) {
     showError("Выбери два разных корпуса.");
     secondCorpus.focus();
     return;
   }
-  const action = comparing ? "search" : event.submitter?.value;
+  const action = comparisonMode === "corpora" ? "search" : event.submitter?.value;
   const documentRoute = action === "route" || action === "rst" || action === "hybrid-rst";
   const answering = documentRoute || action === "answer";
   if (answering && !codexAvailable) return;
@@ -566,13 +610,8 @@ async function submitQuery(event) {
   let succeeded = false;
 
   try {
-    if (comparing) {
-      const selections = [selected, other];
-      const outcomes = await Promise.allSettled(selections.map(async entry => {
-        const result = await fetchResult("/api/search", {...request, corpus: entry.id});
-        return validatedRetrieval(result, entry);
-      }));
-      showComparison(selections, outcomes);
+    if (comparisonMode) {
+      await compareResults(request, selected, other, answering);
     } else {
       const body = action === "hybrid-rst" ? {...request, hybrid_rst: true}
         : action === "rst" ? {...request, rst: true}
@@ -590,7 +629,7 @@ async function submitQuery(event) {
       heading.focus({preventScroll: true});
       const firstCitation = comparisonResults.querySelector("details[open] .source-link");
       const preview = firstCitation || heading;
-      if ((comparing || window.matchMedia("(max-width: 720px)").matches) &&
+      if ((comparisonMode || window.matchMedia("(max-width: 720px)").matches) &&
           preview.getBoundingClientRect().bottom > window.innerHeight) {
         heading.scrollIntoView({block: "start"});
       }
@@ -601,26 +640,34 @@ async function submitQuery(event) {
 form.addEventListener("submit", submitQuery);
 corpus.addEventListener("change", selectCorpus);
 secondCorpus.addEventListener("change", resetResults);
-compareToggle.addEventListener("click", () => {
-  comparing = !comparing;
-  compareToggle.setAttribute("aria-pressed", String(comparing));
-  document.querySelector("#second-corpus-picker").hidden = !comparing;
-  document.querySelector("#corpus-label").textContent = comparing ? "Первый корпус" : "Корпус";
-  document.querySelector("#search-label").textContent = comparing ? "Найти в обоих" : "Найти разделы";
-  document.querySelector("#work-grid").classList.toggle("is-comparing", comparing);
-  document.querySelector("#codex-status").hidden = comparing;
-  answerButton.hidden = comparing;
-  routeButton.hidden = comparing;
-  rstButton.hidden = comparing;
-  hybridRstButton.hidden = comparing;
-  corpusStatus.hidden = comparing;
-  if (comparing && secondCorpus.value === corpus.value) {
+function toggleComparison(nextMode) {
+  comparisonMode = comparisonMode === nextMode ? null : nextMode;
+  const comparingCorpora = comparisonMode === "corpora";
+  const comparingMethods = comparisonMode === "methods";
+  compareToggle.setAttribute("aria-pressed", String(comparingCorpora));
+  compareMethodsToggle.setAttribute("aria-pressed", String(comparingMethods));
+  document.querySelector("#second-corpus-picker").hidden = !comparingCorpora;
+  document.querySelector("#corpus-label").textContent = comparingCorpora ? "Первый корпус" : "Корпус";
+  document.querySelector("#search-label").textContent =
+    comparingCorpora ? "Найти в обоих" : comparingMethods ? "Найти тремя методами" : "Найти разделы";
+  document.querySelector("#work-grid").classList.toggle("is-comparing", comparisonMode !== null);
+  comparisonResults.classList.toggle("is-method-comparison", comparingMethods);
+  document.querySelector("#codex-status").hidden = comparingCorpora;
+  answerButton.hidden = comparingCorpora;
+  answerButton.textContent = comparingMethods ? "Получить 3 ответа Codex" : "Ответ через Codex";
+  routeButton.hidden = comparisonMode !== null;
+  rstButton.hidden = comparisonMode !== null;
+  hybridRstButton.hidden = comparisonMode !== null;
+  corpusStatus.hidden = comparingCorpora;
+  if (comparingCorpora && secondCorpus.value === corpus.value) {
     secondCorpus.value = [...corpora.keys()].find(id => id !== corpus.value);
   }
   selectCorpus();
   setBusy(false, false);
-  if (comparing) secondCorpus.focus();
-});
+  if (comparingCorpora) secondCorpus.focus();
+}
+compareToggle.addEventListener("click", () => toggleComparison("corpora"));
+compareMethodsToggle.addEventListener("click", () => toggleComparison("methods"));
 field.addEventListener("input", resetResults);
 for (const control of [mode, topK, context]) control.addEventListener("change", resetResults);
 
@@ -644,6 +691,7 @@ async function loadStatus() {
     }
     corpus.value = data.default_corpus;
     compareToggle.hidden = corpora.size < 2;
+    compareMethodsToggle.hidden = corpora.size === 0;
     selectCorpus();
     corpusStatus.classList.add("is-ready");
     codexAvailable = data.codex_available === true;
