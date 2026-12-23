@@ -81,7 +81,7 @@ root="artifacts/corpora/$corpus"
 .venv/bin/python -m rag_lab.cli index --prepared "$root/corpus.json" --out "$root/rebuilt-index"
 ```
 
-В [eval/corpora](eval/corpora) лежит по одному контрольному вопросу с эталонным разделом и фрагментом ответа. Это примеры формата и проверки сборки. Для полноценного сравнения добавьте отдельную разметку вопросов для каждого корпуса. Чтобы отделить эффект нарезки и дерева, выполните сравнение с `--mode baseline`, `section_direct` и `structure` на одном и том же файле вопросов внутри каждого корпуса.
+В [eval/corpora](eval/corpora) лежит по одному контрольному вопросу с эталонным разделом и фрагментом ответа. Это примеры формата и проверки сборки. Для сравнения используйте [расширенные наборы по 40 вопросов и отчёт](eval/corpora-40/README.md). Чтобы отделить эффект нарезки и дерева, выполните сравнение с `--mode baseline`, `section_direct` и `structure` на одном и том же файле вопросов внутри каждого корпуса.
 
 ```sh
 .venv/bin/python -m rag_lab.cli compare-retrieval --index "$index" \
