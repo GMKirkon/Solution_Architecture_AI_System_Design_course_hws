@@ -1,0 +1,6 @@
+# The demo and corpus importer check these files byte for byte.
+demo_queries.json -text
+rag-l6-corpus/** -text
+rag-l6-mcp/artifacts/index/** -text
+rag-l6-mcp/eval/** -text
+rag-l6-mcp/results/** -text
