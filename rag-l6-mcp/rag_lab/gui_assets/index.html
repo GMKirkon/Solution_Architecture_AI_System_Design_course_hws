@@ -33,16 +33,10 @@
       <div class="composer">
         <div class="corpus-controls">
           <div class="setting corpus-picker">
-            <label for="corpus" id="corpus-label">Корпус</label>
+            <label for="corpus">Корпус</label>
             <select id="corpus" name="corpus" disabled></select>
           </div>
-          <div class="setting corpus-picker" id="second-corpus-picker" hidden>
-            <label for="second-corpus">Второй корпус</label>
-            <select id="second-corpus" name="second-corpus" disabled></select>
-          </div>
           <div class="comparison-toggles">
-            <button type="button" class="button button-secondary" id="compare-toggle"
-              aria-pressed="false" aria-controls="second-corpus-picker" hidden>Сравнить корпуса</button>
             <button type="button" class="button button-secondary" id="compare-methods-toggle"
               aria-pressed="false" aria-controls="comparison-results" hidden>Сравнить методы</button>
             <button type="button" class="button button-secondary" id="compare-languages-toggle"
@@ -107,14 +101,6 @@
           </select>
         </div>
 
-        <label class="context-toggle" for="extra-context">
-          <span>
-            <span class="context-label">Дополнительный контекст</span>
-            <span class="setting-note">Пояснения и входящие ссылки</span>
-          </span>
-          <input type="checkbox" id="extra-context" name="extra_context" form="query-form">
-          <span class="switch" aria-hidden="true"></span>
-        </label>
         <p class="codex-status" id="codex-status">Проверяем доступность Codex…</p>
         <noscript><p class="codex-status">Для запросов включи JavaScript.</p></noscript>
       </aside>
@@ -134,7 +120,6 @@
           <span id="pending-message"></span>
         </div>
         <div id="answer-results"></div>
-        <div id="additional"></div>
         <div id="hits" class="hits"></div>
         <div id="comparison-results" class="comparison-results"></div>
       </section>
