@@ -77,23 +77,36 @@ def prepare_study(output: Path) -> Path:
             if relative in seen or relative == PurePosixPath("manifest.json"):
                 raise ValueError(f"Unexpected or duplicate corpus path: {relative}")
             seen.add(relative)
-            destination = staging / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            if source_root is None:
-                _copy_pdf(entry, relative, destination)
-            else:
-                shutil.copyfile(_local_file(source_root, relative), destination)
-
-            data = destination.read_bytes()
-            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
-                raise ValueError(f"Corpus checksum mismatch: {relative}")
-            if source_root is None and not data.startswith(b"%PDF-"):
-                raise ValueError(f"Expected PDF bytes: {relative}")
-
             file = dict(entry)
             if file["role"] == "document":
                 file.setdefault("access", "public")
             files.append(file)
+
+            origin = None
+            if source_root is not None:
+                try:
+                    origin = _local_file(source_root, relative)
+                except FileNotFoundError:
+                    if (
+                        relative.parts[:2] == ("parallel", "dijkstra-translations")
+                        and entry.get("source") == "dijkstra-translations"
+                        and entry["role"] in {"document", "license"}
+                    ):
+                        continue
+                    raise
+
+            destination = staging / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if origin is None:
+                _copy_pdf(entry, relative, destination)
+            else:
+                shutil.copyfile(origin, destination)
+
+            data = destination.read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise ValueError(f"Corpus checksum mismatch: {relative}")
+            if origin is None and not data.startswith(b"%PDF-"):
+                raise ValueError(f"Expected PDF bytes: {relative}")
 
         manifest = {"format": 2, "topic": "Алгоритмы и структуры данных", "files": files, "references": references}
         (staging / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

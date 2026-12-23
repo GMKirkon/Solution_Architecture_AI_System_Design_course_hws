@@ -27,6 +27,20 @@ _LINE_ANCHOR = re.compile(r"L(\d+)(?:-L\d+)?")
 _JSX_IMPORT = re.compile(r"^\s*(?:import|export)\b.*(?:['\"]|<)")
 
 
+def archived_translation_paths(manifest: dict) -> set[str]:
+    # NB: The original manifest bytes identify the published corpus snapshots.
+    translations = [
+        entry for entry in manifest["files"]
+        if entry["path"].startswith("parallel/dijkstra-translations/")
+        and entry.get("source") == "dijkstra-translations"
+        and entry["role"] in {"document", "license"}
+    ]
+    prefixes = tuple(manifest.get("document_prefixes", ["core/"]))
+    if any(entry["role"] == "document" and entry["path"].startswith(prefixes) for entry in translations):
+        return set()
+    return {entry["path"] for entry in translations}
+
+
 def prepare_corpus(manifest_path: Path) -> dict:
     """Verify source bytes and build the canonical texts, section tree, and links."""
     manifest_path = Path(manifest_path).resolve()
@@ -37,15 +51,23 @@ def prepare_corpus(manifest_path: Path) -> dict:
         raise ValueError(f"unsupported corpus manifest format: {manifest.get('format')!r}")
     document_prefixes = tuple(manifest.get("document_prefixes", ["core/"]))
 
+    archived_paths = archived_translation_paths(manifest)
+    seen = set()
     contents: dict[str, bytes] = {}
     for entry in manifest["files"]:
         name = entry["path"]
         if manifest["format"] == 1 and entry.get("access") == "admin":
             raise ValueError("Restricted documents require corpus manifest format 2")
         candidate = (root / name).resolve()
-        if not candidate.is_relative_to(root) or name in contents:
+        if not candidate.is_relative_to(root) or name in seen:
             raise ValueError(f"invalid or duplicate manifest path: {name}")
-        data = candidate.read_bytes()
+        seen.add(name)
+        try:
+            data = candidate.read_bytes()
+        except FileNotFoundError:
+            if name in archived_paths:
+                continue
+            raise
         if hashlib.sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError(f"corpus checksum mismatch: {name}")
         contents[name] = data

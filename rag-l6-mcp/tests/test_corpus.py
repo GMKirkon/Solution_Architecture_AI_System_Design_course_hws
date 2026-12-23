@@ -105,6 +105,37 @@ class FixtureTests(unittest.TestCase):
         )
         self.assertEqual(expanded_corpus["documents"][0], default_corpus["documents"][0])
 
+    def test_historical_parallel_translations_can_be_absent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            translation = "parallel/dijkstra-translations/README.md"
+            license_path = "parallel/dijkstra-translations/LICENSE"
+            path = self.manifest(root, {
+                "core/example.md": "# Core\n\nThe indexed document.\n",
+                translation: "# Dijkstra\n\nAn archived translation.\n",
+                license_path: "MIT License\n",
+            })
+            manifest = json.loads(path.read_bytes())
+            for entry in manifest["files"]:
+                if entry["path"].startswith("parallel/"):
+                    entry["source"] = "dijkstra-translations"
+                if entry["path"] == license_path:
+                    entry["role"] = "license"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            expected = prepare_corpus(path)
+
+            (root / translation).write_text("Unexpected translation contents", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "corpus checksum mismatch"):
+                prepare_corpus(path)
+            (root / translation).unlink()
+            (root / license_path).unlink()
+            self.assertEqual(prepare_corpus(path), expected)
+
+            manifest["document_prefixes"] = ["core/", "parallel/dijkstra-translations/"]
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(FileNotFoundError):
+                prepare_corpus(path)
+
     def test_html_recovers_headings_and_resolves_links_to_original_sections(self):
         with tempfile.TemporaryDirectory() as temp:
             path = self.manifest(Path(temp), {

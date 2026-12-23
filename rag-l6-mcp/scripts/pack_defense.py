@@ -103,11 +103,22 @@ def _corpus_entries(root: Path) -> tuple[str, dict[str, bytes]]:
     if manifest.get("format") != 1 or not manifest["files"]:
         raise ValueError("Expected the pinned input corpus manifest")
     entries = {"manifest.json": manifest_bytes, "README.md": _read(root, "README.md")}
+    seen = set(entries)
     for file in manifest["files"]:
         name = file["path"]
-        if name in entries or _relative(name).parts[0] not in {"core", "parallel"}:
+        if name in seen or _relative(name).parts[0] not in {"core", "parallel"}:
             raise ValueError(f"Unexpected or duplicate corpus entry: {name}")
-        data = _read(root, name)
+        seen.add(name)
+        try:
+            data = _read(root, name)
+        except FileNotFoundError:
+            if (
+                name.startswith("parallel/dijkstra-translations/")
+                and file.get("source") == "dijkstra-translations"
+                and file.get("role") in {"document", "license"}
+            ):
+                continue
+            raise
         if _sha(data) != file["sha256"]:
             raise ValueError(f"Corpus checksum mismatch: {name}")
         entries[name] = data
